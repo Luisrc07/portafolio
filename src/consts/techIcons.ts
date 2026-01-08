@@ -14,7 +14,9 @@ import {
   siStripe,
   siNextdotjs,
   siSanity,
-  siPhpmyadmin,
+  siHtml5,
+  siPython,
+  siPhp,
 } from 'simple-icons/icons';
 
 export const TECH_ICONS: Record<string, string> = {
@@ -38,5 +40,7 @@ export const TECH_ICONS: Record<string, string> = {
   Stripe: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Stripe"><path d="${siStripe.path}"/></svg>`,
   'Next.js': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Next.js"><path d="${siNextdotjs.path}"/></svg>`,
   'Sanity CMS': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Sanity"><path d="${siSanity.path}"/></svg>`,
-  phpMyAdmin: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="phpMyAdmin"><path d="${siPhpmyadmin.path}"/></svg>`,
+  HTML5: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="HTML5"><path d="${siHtml5.path}"/></svg>`,
+  Python: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Python"><path d="${siPython.path}"/></svg>`,
+  PHP: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="PHP"><path d="${siPhp.path}"/></svg>`,
 };

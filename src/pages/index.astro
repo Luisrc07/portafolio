@@ -3,7 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar.astro';
 import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
 import Carousel from '../components/carrousel.astro'; // Asegúrate que el nombre coincida con tu archivo
+import Experience from '../components/experience.astro';
 import { Image } from 'astro:assets';
+
 ---
 
 <Layout title="Luis Rodriguez - Portafolio Web">
@@ -91,10 +93,18 @@ import { Image } from 'astro:assets';
             </div>
         </section>
 
+        <section id="experiencias" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
+            <div class="flex items-center gap-4 mb-8">
+                <h3 class="text-3xl font-semibold text-blue-400">Experiencia</h3>
+                <div class="h-[1px] flex-grow bg-gradient-to-r from-blue-400/50 to-transparent"></div>
+            </div>
+            <Experience />
+        </section>
         <section id="proyectos" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
-            <h2 class="text-3xl font-semibold mb-12 flex items-center gap-x-3 text-white/90">
-                Proyectos Destacados
-            </h2>
+           <div class="flex items-center gap-4 mb-8">
+                <h3 class="text-3xl font-semibold text-blue-400">Proyectos </h3>
+                <div class="h-[1px] flex-grow bg-gradient-to-r from-blue-400/50 to-transparent"></div>
+            </div>
             
             <Carousel />
         </section>
