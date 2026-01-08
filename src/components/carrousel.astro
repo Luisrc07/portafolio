@@ -1,127 +1,270 @@
 ---
 import { Image } from 'astro:assets';
-// Importacion de imagen
-import Proyecto1 from '../assets/perfil/yo.png'; // Ejemplo (usa tus propias img)
-import Proyecto2 from '../assets/perfil/yo.png'; 
+// Importaciones de imágenes (Asegúrate que las rutas existan)
+import Proyecto1 from '../assets/perfil/Luis_rodriguez.jpg'; 
+import Proyecto2 from '../assets/perfil/Luis_rodriguez.jpg'; 
 
-const projects = [
+// 1. Definición de Tipos para consistencia
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  image: ImageMetadata;
+  link?: string; // Opcional por si quieres poner un link directo
+}
+
+const projects: Project[] = [
   {
     title: "Sistema de Inventario",
-    description: "Aplicación web para gestión de stock en tiempo real con alertas automáticas y reportes PDF.",
-    tags: ["Django", "PostgreSQL", "Tailwind"],
+    description: "Aplicación web para gestión de stock en tiempo real con alertas automáticas y reportes PDF. Diseñado para optimizar la logística interna de pequeñas y medianas empresas utilizando una arquitectura robusta.",
+    tags: ["Django", "PostgreSQL", "Tailwind", "MySQL", "C#"],
     image: Proyecto1,
-    link: "#"
   },
   {
     title: "Clínica CECOSESOLA",
-    description: "Módulo de gestión de citas médicas y control de pacientes desarrollado durante pasantías.",
+    description: "Módulo de gestión de citas médicas y control de pacientes desarrollado durante las pasantías de TSU en Informática. Enfocado en la usabilidad para el personal administrativo y la rapidez en la consulta de historias.",
     tags: ["Node.js", "Vue.js", "Express"],
     image: Proyecto2,
-    link: "#"
   },
   {
     title: "E-commerce Gamer",
-    description: "Tienda online con pasarela de pagos para componentes de PC de alto rendimiento.",
+    description: "Tienda online con pasarela de pagos para componentes de PC. Incluye carrito de compras dinámico y filtrado avanzado de productos por especificaciones técnicas.",
     tags: ["Astro", "React", "Stripe"],
     image: Proyecto1,
-    link: "#"
   },
   {
     title: "Portal de Noticias",
-    description: "Blog optimizado para SEO con carga diferida de imágenes y modo oscuro.",
-    tags: ["Next.js", "Sanity CMS"],
+    description: "Blog optimizado para SEO con carga diferida de imágenes y modo oscuro. Implementa un sistema de gestión de contenidos para facilitar la publicación de artículos técnicos.",
+    tags: ["Next.js", "Tailwind", "Sanity CMS"],
     image: Proyecto2,
-    link: "#"
   },
 ];
 ---
 
-<div class="relative w-full max-w-5xl mx-auto px-4">
+<div class="relative w-full max-w-6xl mx-auto px-4 py-8">
   
-  
-
-  <div id="carousel-container" class="flex gap-6 overflow-x-auto scroll-smooth pb-8 no-scrollbar">
-    
+  <div 
+    id="carousel-container" 
+    class="flex gap-6 overflow-x-auto pb-8 no-scrollbar select-none cursor-grab active:cursor-grabbing"
+  >
     {projects.map((project) => (
-      /* Tarjeta Individual */
-      <article class="min-w-[85vw] md:min-w-[350px] bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:border-blue-500/30 transition duration-300 flex flex-col">
+      <article class="group relative min-w-[85vw] md:min-w-[400px] flex flex-col bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-blue-500/50 transition-all duration-300">
         
-        <div class="relative h-48 overflow-hidden group">
-            <Image src={project.image} alt={project.title} class="w-full h-full object-cover transition duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-80"></div>
+        <div class="relative h-56 overflow-hidden">
+            <Image 
+              src={project.image} 
+              alt={`Captura de pantalla de ${project.title}`} 
+              draggable="false" 
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent opacity-90"></div>
         </div>
 
-        <div class="p-6 flex flex-col flex-grow">
-          <h3 class="text-xl font-bold text-blue-200 mb-2">{project.title}</h3>
-          <p class="text-slate-400 text-sm mb-4 flex-grow line-clamp-3">
+        <div class="p-6 flex flex-col flex-grow relative">
+          <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+            {project.title}
+          </h3>
+          
+          <p class="text-slate-400 text-sm mb-4 flex-grow line-clamp-3 leading-relaxed">
             {project.description}
           </p>
           
-          <div class="flex flex-wrap gap-2 mb-4">
-            {project.tags.map((tag) => (
-              <span class="px-3 py-1 text-xs font-medium rounded-full bg-blue-900/30 text-blue-300 border border-blue-500/20">
+          <div class="flex flex-wrap gap-2 mb-6">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span class="px-2.5 py-0.5 text-xs font-medium rounded-md bg-blue-950/50 text-blue-200 border border-blue-500/20">
                 {tag}
               </span>
             ))}
+            {project.tags.length > 3 && (
+              <span class="px-2 py-0.5 text-xs text-slate-500">+{project.tags.length - 3}</span>
+            )}
           </div>
 
-          <a href={project.link} class="mt-auto block text-center w-full py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white transition">
-            Ver Detalles
-          </a>
+          <button 
+            class="open-modal-btn w-full py-3 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/50 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 group-hover:bg-blue-600 group-hover:border-blue-500"
+            aria-label={`Ver detalles de ${project.title}`}
+            data-project={JSON.stringify({
+              title: project.title,
+              description: project.description,
+              tags: project.tags,
+              image: project.image.src
+            })}
+          >
+            <span>Ver Detalles</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
         </div>
       </article>
     ))}
-
   </div>
-
-        
 </div>
 
+<dialog id="project-modal" class="fixed inset-0 z-50 m-auto w-[95%] max-w-3xl bg-transparent backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm p-0 rounded-3xl overflow-hidden shadow-2xl outline-none">
+  <div class="bg-slate-900 border border-white/10 flex flex-col max-h-[90vh] overflow-y-auto no-scrollbar relative">
+    
+    <button id="close-modal" class="absolute top-4 right-4 z-50 p-2 bg-black/50 hover:bg-red-500/90 text-white rounded-full transition-colors backdrop-blur-md border border-white/10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
 
+    <div class="relative w-full h-64 md:h-80 shrink-0">
+        <img id="modal-image" src="" alt="" class="w-full h-full object-cover" draggable="false" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+    </div>
+    
+    <div class="p-6 md:p-10 -mt-10 relative">
+      <h3 id="modal-title" class="text-3xl md:text-4xl font-bold text-white mb-6 drop-shadow-lg"></h3>
+      
+      <div id="modal-tags" class="flex flex-wrap gap-3 mb-8">
+        </div>
 
+      <div class="prose prose-invert max-w-none">
+          <p id="modal-description" class="text-slate-300 text-lg leading-relaxed text-pretty">
+          </p>
+      </div>
 
+      <div class="mt-10 pt-6 border-t border-white/10 flex justify-end">
+        <button id="btn-entendido" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium transition-colors shadow-lg shadow-blue-500/20">
+          Cerrar Ventana
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <style>
-  /* Ocultar la barra de scroll pero mantener funcionalidad */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  /* Utilidades personalizadas */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  /* Animaciones del Modal */
+  dialog[open] { animation: modalIn 0.3s ease-out forwards; }
+  dialog::backdrop { animation: fadeIn 0.3s ease-out forwards; }
+  
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .no-scrollbar {
-    -ms-overflow-style: none;  
-    scrollbar-width: none;  
-  }
-
-  /* Estilos para el cursor */
-  #carousel-container {
-    cursor: grab; 
-  }
-  #carousel-container.active {
-    cursor: grabbing; 
-    scroll-behavior: auto;
-
-
-    user-select: none; 
-    -webkit-user-select: none;
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
+  /* Estilos para los Tech Tags generados por JS */
+  :global(.tech-tag) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background-color: rgba(15, 23, 42, 0.6); /* slate-900 */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1; /* slate-300 */
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  :global(.tech-tag:hover) {
+    background-color: rgba(30, 41, 59, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Mapeo de Colores al Hover (Específico por tecnología) */
+  :global(.tech-tag[data-tech="Django"]:hover) { color: #209d6b; border-color: #209d6b; }
+  :global(.tech-tag[data-tech="PostgreSQL"]:hover) { color: #336791; border-color: #336791; }
+  :global(.tech-tag[data-tech="Tailwind"]:hover) { color: #38bdf8; border-color: #38bdf8; }
+  :global(.tech-tag[data-tech="Node.js"]:hover) { color: #68a063; border-color: #68a063; }
+  :global(.tech-tag[data-tech="Vue.js"]:hover) { color: #42b883; border-color: #42b883; }
+  :global(.tech-tag[data-tech="Express"]:hover) { color: #ffffff; border-color: #ffffff; }
+  :global(.tech-tag[data-tech="Astro"]:hover) { color: #ff5d01; border-color: #ff5d01; }
+  :global(.tech-tag[data-tech="React"]:hover) { color: #61dafb; border-color: #61dafb; }
+  :global(.tech-tag[data-tech="Stripe"]:hover) { color: #635bff; border-color: #635bff; }
+  :global(.tech-tag[data-tech="Next.js"]:hover) { color: #ffffff; border-color: #ffffff; }
+  :global(.tech-tag[data-tech="Sanity CMS"]:hover) { color: #f03e2f; border-color: #f03e2f; }
+  :global(.tech-tag[data-tech="phpMyAdmin"]:hover) { color: #f89d10; border-color: #f89d10; }
+  :global(.tech-tag[data-tech="MySQL"]:hover) { color: #4479A1; border-color: #4479A1; } /* Azul MySQL */
+:global(.tech-tag[data-tech="JavaScript"]:hover) { color: #F7DF1E; border-color: #F7DF1E; } /* Amarillo JS */
+:global(.tech-tag[data-tech="Laravel"]:hover) { color: #FF2D20; border-color: #FF2D20; } /* Rojo Laravel */
+:global(.tech-tag[data-tech="C#"]:hover) { color: #9B4F96; border-color: #9B4F96; } /* Púrpura C# */
 </style>
 
 <script>
-  // A veces TS se queja si el elemento puede ser null,
-  // 'as HTMLElement' le fuerza a entender que es un elemento HTML.
-  const slider = document.getElementById('carousel-container') as HTMLElement;
-  const btnPrev = document.getElementById('btn-prev');
-  const btnNext = document.getElementById('btn-next');
+  import { TECH_ICONS } from '../consts/techIcons';
 
+
+  // --- REFERENCIAS AL DOM ---
+  const slider = document.getElementById('carousel-container') as HTMLElement;
+  const modal = document.getElementById('project-modal') as HTMLDialogElement;
+  const els = {
+    title: document.getElementById('modal-title'),
+    desc: document.getElementById('modal-description'),
+    image: document.getElementById('modal-image') as HTMLImageElement,
+    tags: document.getElementById('modal-tags'),
+    closeBtns: document.querySelectorAll('#close-modal, #btn-entendido'),
+    openBtns: document.querySelectorAll('.open-modal-btn')
+  };
+
+  // --- LOGICA MODAL ---
+  els.openBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Usamos JSON.parse para manejar datos estructurados de forma segura
+      const dataStr = btn.getAttribute('data-project');
+      if (!dataStr) return;
+      
+      const { title, description, tags, image } = JSON.parse(dataStr);
+
+      if (els.title) els.title.textContent = title;
+      if (els.desc) els.desc.textContent = description;
+      if (els.image) els.image.src = image;
+      
+      if (els.tags) {
+        els.tags.innerHTML = tags.map((tag: string) => {
+          const icon = TECH_ICONS[tag] || TECH_ICONS["PostgreSQL"]; // Fallback icon
+          return `
+            <div class="tech-tag" data-tech="${tag}">
+              ${icon}
+              <span>${tag}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      modal.showModal();
+      document.body.style.overflow = 'hidden'; // Evitar scroll trasero
+    });
+  });
+
+  const closeModal = () => {
+    modal.close();
+    document.body.style.overflow = '';
+  };
+
+  els.closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
+  
+  // Cerrar al hacer clic fuera del modal
+  modal.addEventListener('click', (e) => {
+    const rect = modal.getBoundingClientRect();
+    const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
+    if (!isInDialog) closeModal();
+  });
+
+
+  // --- LOGICA ARRASTRE (DRAG) OPTIMIZADA ---
   let isDown = false;
-  let startX: number;      // <--- Solución aquí
-  let scrollLeft: number;  // <--- Solución aquí
+  let startX = 0;
+  let scrollLeft = 0;
 
   if (slider) {
     slider.addEventListener('mousedown', (e) => {
       isDown = true;
       slider.classList.add('active');
-      // e.pageX y offsetLeft son números, así que TS ya estará feliz
       startX = e.pageX - slider.offsetLeft;
       scrollLeft = slider.scrollLeft;
     });
@@ -136,23 +279,10 @@ const projects = [
 
     slider.addEventListener('mousemove', (e) => {
       if (!isDown) return;
-      e.preventDefault();
-      
+      e.preventDefault(); // Evita selección de texto
       const x = e.pageX - slider.offsetLeft;
-      const walk = (x - startX) * 2;
+      const walk = (x - startX) * 2; // Velocidad del scroll
       slider.scrollLeft = scrollLeft - walk;
     });
-
-    // Botones
-    if (btnNext) {
-      btnNext.addEventListener('click', () => {
-        slider.scrollBy({ left: 360, behavior: 'smooth' });
-      });
-    }
-    if (btnPrev) {
-      btnPrev.addEventListener('click', () => {
-        slider.scrollBy({ left: -360, behavior: 'smooth' });
-      });
-    }
   }
 </script>
