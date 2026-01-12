@@ -17,7 +17,7 @@ import { Image } from 'astro:assets';
         <section id="inicio" class="section min-h-screen flex flex-col justify-center items-center py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
             
             <div class="relative group mb-10">
-                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="absolute -inset-1 bg-linear-to-r from-blue-600 to-cyan-500 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
                 <Image 
                     src={Perfil} 
                     alt="Foto de Perfil Luis Rodriguez" 
@@ -27,7 +27,7 @@ import { Image } from 'astro:assets';
             
             <div class="text-center">
                 <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-2 text-white">
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-blue-200 to-cyan-400">
+                    <span class="bg-clip-text text-transparent bg-linear-to-r from-blue-400 via-blue-200 to-cyan-400">
                         Luis Rodriguez
                     </span>
                 </h1>
@@ -72,7 +72,7 @@ import { Image } from 'astro:assets';
         <section id="sobre-mi" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
             <div class="flex items-center gap-4 mb-8">
                 <h3 class="text-3xl font-semibold text-blue-400">Sobre Mí</h3>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-blue-400/50 to-transparent"></div>
+                <div class="h-px grow bg-linear-to-r from-blue-400/50 to-transparent"></div>
             </div>
 
             <div class="bg-slate-900/40 p-8 rounded-3xl border border-white/5 backdrop-blur-md shadow-2xl">
@@ -96,14 +96,14 @@ import { Image } from 'astro:assets';
         <section id="experiencias" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
             <div class="flex items-center gap-4 mb-8">
                 <h3 class="text-3xl font-semibold text-blue-400">Experiencia</h3>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-blue-400/50 to-transparent"></div>
+                <div class="h-px grow bg-linear-to-r from-blue-400/50 to-transparent"></div>
             </div>
             <Experience />
         </section>
         <section id="proyectos" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
            <div class="flex items-center gap-4 mb-8">
                 <h3 class="text-3xl font-semibold text-blue-400">Proyectos </h3>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-blue-400/50 to-transparent"></div>
+                <div class="h-px grow bg-linear-to-r from-blue-400/50 to-transparent"></div>
             </div>
             
             <Carousel />
