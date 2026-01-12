@@ -5,7 +5,7 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
 import Carousel from '../components/carrousel.astro'; // Asegúrate que el nombre coincida con tu archivo
 import Experience from '../components/experience.astro';
 import { Image } from 'astro:assets';
-
+import Stacks from '../components/stacks.astro';
 ---
 
 <Layout title="Luis Rodriguez - Portafolio Web">
@@ -90,10 +90,20 @@ import { Image } from 'astro:assets';
                         Me caracterizo por ser un profesional autodidacta con una alta capacidad de investigación. No solo ejecuto código, sino que busco la mejor herramienta para cada problema. Actualmente, estoy profundizando en arquitecturas modernas, fusionando la velocidad de <strong>Astro</strong> para el frontend con la robustez de <strong>Django</strong> en el backend. Mi objetivo es unirme a un equipo donde pueda aportar soluciones innovadoras y continuar escalando mis habilidades técnicas.
                     </p>
                 </div>
+
+
+                <div class="flex items-center gap-4 mb-6 mt-10">
+                    <span class="w-2 h-2 bg-blue-400 rounded-full"></span>
+                   <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Stack Tecnológico</span>
+                   <div class="h-px grow bg-slate-800"></div>
+                </div>
+
+                <Stacks />
+
             </div>
         </section>
 
-        <section id="experiencias" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
+        <section id="experiencia" class="section py-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl">
             <div class="flex items-center gap-4 mb-8">
                 <h3 class="text-3xl font-semibold text-blue-400">Experiencia</h3>
                 <div class="h-px grow bg-linear-to-r from-blue-400/50 to-transparent"></div>
@@ -115,6 +125,7 @@ import { Image } from 'astro:assets';
         © 2024 Luis Rodriguez. Casi todos los derechos reservados.
     </footer>
 
+   
 </Layout>
 
 <script>
