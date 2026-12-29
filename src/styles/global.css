@@ -57,8 +57,8 @@
     rgba(255, 255, 255, 0.12) 0%,
     rgba(15, 20, 32, 0.22) 100%
   );
-  backdrop-filter: blur(11px) saturate(185%) brightness(1.08);
-  -webkit-backdrop-filter: blur(11px) saturate(185%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(190%) brightness(1.08);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     0 14px 34px -12px rgba(0, 0, 0, 0.42),
@@ -77,8 +77,8 @@
     rgba(255, 255, 255, 0.36) 0%,
     rgba(255, 255, 255, 0.22) 100%
   );
-  backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
-  -webkit-backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
   border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
     0 12px 30px -10px rgba(15, 23, 42, 0.16),
@@ -122,8 +122,8 @@
 /* Efecto vidrio sutil para botones/pills sobre oscuro */
 .glass-pill-dark {
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
