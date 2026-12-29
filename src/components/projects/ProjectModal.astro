@@ -1,0 +1,312 @@
+---
+// Modal editorial autocontenido para mostrar el caso de estudio de un proyecto
+---
+
+<dialog
+  id="case-study-dialog"
+  data-lenis-prevent
+  class="fixed inset-0 z-50 m-auto w-[94%] max-w-3xl rounded-2xl bg-transparent p-0 backdrop:bg-ink-950/75 backdrop:backdrop-blur-md outline-none"
+>
+  <div
+    data-lenis-prevent
+    class="relative max-h-[88vh] overflow-y-auto overscroll-contain rounded-2xl bg-white text-ink-950 border border-ink-950/10 shadow-2xl"
+  >
+    <div class="sticky top-0 z-20 flex items-center justify-between border-b border-ink-950/10 bg-white/85 backdrop-blur-md px-6 md:px-8 py-4">
+      <div class="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-wider text-ink-950/55">
+        <span id="dialog-category" class="text-cobalt-500 font-medium"></span>
+        <span>·</span>
+        <span id="dialog-year"></span>
+      </div>
+      <button
+        id="close-case-dialog"
+        type="button"
+        aria-label="Cerrar detalle del proyecto"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-950/12 text-ink-950/70 hover:bg-ink-950 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="dialog-image-wrap" class="hidden w-full bg-ink-950">
+      <div class="relative w-full aspect-16/9 overflow-hidden bg-ink-950">
+        <img id="dialog-image" src="" alt="" class="h-full w-full object-contain bg-ink-950 transition-opacity duration-200" />
+        <button
+          id="dialog-gallery-prev"
+          type="button"
+          aria-label="Captura anterior"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/75 text-white border border-white/15 backdrop-blur-md hover:bg-cobalt-500 transition-colors cursor-pointer"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M10.5 3.5 6 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          id="dialog-gallery-next"
+          type="button"
+          aria-label="Captura siguiente"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/75 text-white border border-white/15 backdrop-blur-md hover:bg-cobalt-500 transition-colors cursor-pointer"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M5.5 3.5 10 8l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="dialog-gallery-bar" class="hidden border-t border-white/10 bg-ink-900 px-5 py-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <p id="dialog-image-caption" class="text-xs text-white/75 leading-snug"></p>
+          <span id="dialog-gallery-counter" class="font-mono-tech text-[11px] text-cobalt-300 shrink-0"></span>
+        </div>
+        <div id="dialog-gallery-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+    </div>
+
+    <div class="p-6 md:p-8 space-y-6">
+      <div>
+        <p id="dialog-org" class="font-mono-tech text-xs uppercase tracking-wider text-cobalt-500 mb-2"></p>
+        <h3 id="dialog-title" class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-950"></h3>
+        <p id="dialog-subtitle" class="mt-2 text-base text-ink-950/60"></p>
+      </div>
+
+      <p id="dialog-summary" class="text-base leading-relaxed text-ink-950/80"></p>
+
+      <div id="dialog-context-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-paper-50 border border-ink-950/8 p-5">
+          <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
+            El Problema
+          </h4>
+          <p id="dialog-problem" class="text-sm leading-relaxed text-ink-950/80"></p>
+        </div>
+        <div class="rounded-xl bg-cobalt-500/5 border border-cobalt-500/18 p-5">
+          <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-cobalt-500 mb-2">
+            La Solución & Impacto
+          </h4>
+          <p id="dialog-solution" class="text-sm leading-relaxed text-ink-950/85"></p>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-paper-50 border border-ink-950/8 p-5">
+        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
+          Arquitectura & Enfoque
+        </h4>
+        <p id="dialog-architecture" class="text-sm leading-relaxed text-ink-950/80"></p>
+      </div>
+
+      <div>
+        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
+          Aspectos Clave
+        </h4>
+        <ul id="dialog-highlights" class="space-y-2.5 text-sm leading-relaxed text-ink-950/80"></ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
+          Tecnologías
+        </h4>
+        <div id="dialog-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="dialog-links-wrap" class="hidden pt-5 border-t border-ink-950/10 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog[open] {
+    animation: caseDialogIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes caseDialogIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('case-study-dialog') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('close-case-dialog');
+  const openBtns = document.querySelectorAll<HTMLButtonElement>('.open-case-btn');
+
+  const els = {
+    category: document.getElementById('dialog-category'),
+    year: document.getElementById('dialog-year'),
+    org: document.getElementById('dialog-org'),
+    title: document.getElementById('dialog-title'),
+    subtitle: document.getElementById('dialog-subtitle'),
+    summary: document.getElementById('dialog-summary'),
+    contextGrid: document.getElementById('dialog-context-grid'),
+    problem: document.getElementById('dialog-problem'),
+    solution: document.getElementById('dialog-solution'),
+    architecture: document.getElementById('dialog-architecture'),
+    highlights: document.getElementById('dialog-highlights'),
+    tags: document.getElementById('dialog-tags'),
+    imageWrap: document.getElementById('dialog-image-wrap'),
+    image: document.getElementById('dialog-image') as HTMLImageElement | null,
+    galleryBar: document.getElementById('dialog-gallery-bar'),
+    galleryCaption: document.getElementById('dialog-image-caption'),
+    galleryCounter: document.getElementById('dialog-gallery-counter'),
+    galleryThumbs: document.getElementById('dialog-gallery-thumbs'),
+    galleryPrev: document.getElementById('dialog-gallery-prev'),
+    galleryNext: document.getElementById('dialog-gallery-next'),
+    linksWrap: document.getElementById('dialog-links-wrap'),
+  };
+
+  let currentGallery: { src: string; caption: string }[] = [];
+  let currentGalleryIdx = 0;
+
+  const renderGallerySlide = (idx: number) => {
+    if (!els.image || currentGallery.length === 0) return;
+    currentGalleryIdx = (idx + currentGallery.length) % currentGallery.length;
+    const item = currentGallery[currentGalleryIdx];
+    els.image.src = item.src;
+    els.image.alt = item.caption || els.title?.textContent || '';
+
+    if (els.galleryCaption) els.galleryCaption.textContent = item.caption;
+    if (els.galleryCounter) {
+      els.galleryCounter.textContent = `${String(currentGalleryIdx + 1).padStart(2, '0')} / ${String(currentGallery.length).padStart(2, '0')}`;
+    }
+    if (els.galleryThumbs) {
+      Array.from(els.galleryThumbs.children).forEach((thumb, i) => {
+        thumb.classList.toggle('ring-2', i === currentGalleryIdx);
+        thumb.classList.toggle('ring-cobalt-400', i === currentGalleryIdx);
+        thumb.classList.toggle('opacity-100', i === currentGalleryIdx);
+        thumb.classList.toggle('opacity-55', i !== currentGalleryIdx);
+      });
+    }
+  };
+
+  els.galleryPrev?.addEventListener('click', () => renderGallerySlide(currentGalleryIdx - 1));
+  els.galleryNext?.addEventListener('click', () => renderGallerySlide(currentGalleryIdx + 1));
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const raw = btn.dataset.projectJson;
+      if (!raw || !dialog) return;
+      const p = JSON.parse(raw);
+
+      if (els.category) els.category.textContent = p.category === 'corporativo' ? 'Corporativo' : 'Universidad';
+      if (els.year) els.year.textContent = p.year;
+      if (els.org) els.org.textContent = `${p.organization} · ${p.role}`;
+      if (els.title) els.title.textContent = p.title;
+      if (els.subtitle) els.subtitle.textContent = p.subtitle;
+      if (els.summary) els.summary.textContent = p.summary;
+      if (els.contextGrid && els.problem && els.solution) {
+        if (p.problem && p.solution) {
+          els.problem.textContent = p.problem;
+          els.solution.textContent = p.solution;
+          els.contextGrid.classList.remove('hidden');
+          els.contextGrid.classList.add('grid');
+        } else {
+          els.contextGrid.classList.add('hidden');
+          els.contextGrid.classList.remove('grid');
+        }
+      }
+      if (els.architecture) els.architecture.textContent = p.architecture;
+
+      if (els.imageWrap && els.image) {
+        const items: { src: string; caption: string }[] =
+          p.galleryItems && p.galleryItems.length > 0
+            ? p.galleryItems
+            : p.imageSrc
+              ? [{ src: p.imageSrc, caption: '' }]
+              : [];
+
+        currentGallery = items;
+        currentGalleryIdx = 0;
+
+        if (items.length > 0) {
+          els.imageWrap.classList.remove('hidden');
+          const hasMultiple = items.length > 1;
+          els.galleryBar?.classList.toggle('hidden', !hasMultiple);
+          els.galleryPrev?.classList.toggle('hidden', !hasMultiple);
+          els.galleryNext?.classList.toggle('hidden', !hasMultiple);
+
+          if (els.galleryThumbs) {
+            els.galleryThumbs.innerHTML = '';
+            if (hasMultiple) {
+              items.forEach((item, i) => {
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className =
+                  'shrink-0 h-12 w-22 rounded-md overflow-hidden border border-white/15 bg-ink-950 transition-all cursor-pointer hover:opacity-100';
+                thumbBtn.innerHTML = `<img src="${item.src}" alt="${item.caption}" class="h-full w-full object-cover" />`;
+                thumbBtn.addEventListener('click', () => renderGallerySlide(i));
+                els.galleryThumbs?.appendChild(thumbBtn);
+              });
+            }
+          }
+
+          renderGallerySlide(0);
+        } else {
+          els.imageWrap.classList.add('hidden');
+        }
+      }
+
+      if (els.highlights) {
+        els.highlights.innerHTML = (p.highlights || [])
+          .map(
+            (item: string) =>
+              `<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-500"></span><span>${item}</span></li>`
+          )
+          .join('');
+      }
+
+      if (els.tags) {
+        const tagItems: { name: string; icon: string | null }[] =
+          p.tagItems && p.tagItems.length > 0
+            ? p.tagItems
+            : (p.tags || []).map((name: string) => ({ name, icon: null }));
+
+        els.tags.innerHTML = tagItems
+          .map(
+            (tag) =>
+              `<span class="inline-flex items-center gap-2 rounded-lg bg-paper-100 border border-ink-950/8 px-3 py-1.5 font-mono-tech text-xs text-ink-950/85">${
+                tag.icon
+                  ? `<span class="inline-flex h-4 w-4 shrink-0 items-center justify-center">${tag.icon}</span>`
+                  : ''
+              }<span>${tag.name}</span></span>`
+          )
+          .join('');
+      }
+
+      if (els.linksWrap) {
+        if (p.links && p.links.length > 0) {
+          els.linksWrap.innerHTML = p.links
+            .map(
+              (link: { label: string; url: string }) =>
+                `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 text-xs font-medium text-white hover:bg-cobalt-500 transition-colors">${link.label} ↗</a>`
+            )
+            .join('');
+          els.linksWrap.classList.remove('hidden');
+        } else {
+          els.linksWrap.classList.add('hidden');
+        }
+      }
+
+      dialog.showModal();
+      const scrollBox = dialog.firstElementChild as HTMLElement | null;
+      if (scrollBox) scrollBox.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  const closeDialog = () => {
+    dialog?.close();
+    document.body.style.overflow = '';
+  };
+
+  closeBtn?.addEventListener('click', closeDialog);
+  dialog?.addEventListener('close', () => {
+    document.body.style.overflow = '';
+  });
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) closeDialog();
+  });
+</script>

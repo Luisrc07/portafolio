@@ -1,0 +1,36 @@
+---
+interface Props {
+  totalCount: number;
+  corpCount: number;
+  uniCount: number;
+}
+
+const { totalCount, corpCount, uniCount } = Astro.props;
+const fmt = (n: number) => String(n).padStart(2, '0');
+
+const filters = [
+  { key: 'all', label: 'Todos', count: totalCount },
+  { key: 'corporativo', label: 'Corporativos', count: corpCount },
+  { key: 'universidad', label: 'Universidad', count: uniCount },
+];
+---
+
+<div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar proyectos">
+  {
+    filters.map((f, idx) => (
+      <button
+        type="button"
+        data-filter={f.key}
+        class:list={[
+          'project-filter-btn inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 cursor-pointer',
+          idx === 0
+            ? 'is-active border-ink-950/15 bg-ink-950 text-white'
+            : 'border-ink-950/12 bg-white text-ink-950/75 hover:border-cobalt-500/40 hover:text-ink-950',
+        ]}
+      >
+        <span>{f.label}</span>
+        <span class="font-mono-tech text-[10px] opacity-65">[{fmt(f.count)}]</span>
+      </button>
+    ))
+  }
+</div>

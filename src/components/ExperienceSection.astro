@@ -1,0 +1,107 @@
+---
+import { EXPERIENCES } from '../data/experience';
+import { TECH_ICONS } from '../consts/techIcons';
+---
+
+<section
+  id="experiencia"
+  data-surface="light"
+  class="relative bg-white text-ink-950 border-t border-ink-950/10 py-24 md:py-32 px-6 md:px-10"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <!-- Cabecera -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ink-950/10 pb-8 mb-16">
+      <div>
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cobalt-500 mb-3">
+          03 / Trayectoria
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02]">
+          Experiencia
+        </h2>
+      </div>
+      <p class="max-w-md text-sm md:text-base text-ink-950/60 leading-relaxed">
+        Experiencia real construyendo sistemas empresariales en producción y soluciones integrales desde el diseño de base de datos hasta la interfaz.
+      </p>
+    </div>
+
+    <!-- Lista editorial en 2 columnas -->
+    <div class="divide-y divide-ink-950/10">
+      {
+        EXPERIENCES.map((exp, idx) => (
+          <article
+            data-reveal
+            class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-12 first:pt-0 last:pb-0"
+          >
+            <!-- Izquierda: Metadatos -->
+            <div class="lg:col-span-4 space-y-2">
+              <p class="font-mono-tech text-xs uppercase tracking-wider text-cobalt-500">
+                {String(idx + 1).padStart(2, '0')} · {exp.date}
+              </p>
+              <h3 class="font-display text-2xl font-semibold tracking-tight text-ink-950">
+                {exp.company}
+              </h3>
+              <p class="text-sm font-medium text-ink-950/75">{exp.role}</p>
+              <p class="font-mono-tech text-[11px] uppercase tracking-wider text-ink-950/45 pt-1">
+                {exp.location} · {exp.type}
+              </p>
+            </div>
+
+            <!-- Derecha: Impacto, stack y enlaces -->
+            <div class="lg:col-span-8 space-y-6">
+              <p class="text-base md:text-lg leading-relaxed text-ink-950/85">
+                {exp.summary}
+              </p>
+
+              <div class="rounded-xl bg-cobalt-500/5 border border-cobalt-500/15 px-4 py-3 text-sm leading-relaxed text-ink-950/80">
+                <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em] text-cobalt-500 mr-2">
+                  Valor aportado
+                </span>
+                <span>{exp.impact}</span>
+              </div>
+
+              <ul class="space-y-4 text-sm md:text-[15px] leading-relaxed text-ink-950/70">
+                {exp.achievements.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-500" />
+                    <span>
+                      <strong class="font-semibold text-ink-950">{item.title}:</strong> {item.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div class="flex flex-wrap gap-1.5">
+                  {exp.technologies.map((tech) => (
+                    <span class="inline-flex items-center gap-1.5 rounded-md bg-paper-50 border border-ink-950/8 px-2.5 py-1 font-mono-tech text-[11px] text-ink-950/75">
+                      {TECH_ICONS[tech] && (
+                        <span class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center" set:html={TECH_ICONS[tech]} />
+                      )}
+                      <span>{tech}</span>
+                    </span>
+                  ))}
+                </div>
+
+                {exp.links && (
+                  <div class="flex flex-wrap gap-3">
+                    {exp.links.map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-ink-950 hover:text-cobalt-500 transition-colors"
+                      >
+                        <span>{link.label}</span>
+                        <span>↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

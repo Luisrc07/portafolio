@@ -1,0 +1,117 @@
+---
+import { STACK_GROUPS } from '../data/experience';
+import { TECH_ICONS } from '../consts/techIcons';
+---
+
+<section
+  id="sobre-mi"
+  data-surface="dark"
+  class="relative bg-ink-950 text-paper-50 bg-arch-grid py-24 md:py-32 px-6 md:px-10 overflow-hidden"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <!-- Cabecera -->
+    <div class="border-b border-white/10 pb-8 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cobalt-300 mb-3">
+          04 / Perfil & Stack
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-white">
+          Sobre mí
+        </h2>
+      </div>
+      <span class="font-mono-tech text-xs text-white/45">
+        Autodidacta · Enfoque en producto y arquitectura
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+      <!-- Bio concisa y humana -->
+      <div data-reveal class="lg:col-span-6 space-y-6 text-base md:text-lg leading-relaxed text-white/70">
+        <p>
+          Soy <strong class="text-white font-medium">Técnico Superior Universitario en Informática</strong> enfocado en el desarrollo <strong class="text-white font-medium">Frontend</strong> con sólida capacidad <strong class="text-white font-medium">Full Stack</strong>.
+        </p>
+        <p>
+          He participado en el ciclo completo de software real — desde el modelado de bases de datos y APIs hasta interfaces rápidas y limpias — construyendo sistemas de inventario corporativos y aplicaciones web.
+        </p>
+        <p>
+          Más allá de escribir código, me importa elegir la herramienta correcta para cada problema. Actualmente combino la velocidad de <strong class="text-cobalt-300 font-medium">Astro</strong> y <strong class="text-cobalt-300 font-medium">Angular</strong> en el frontend con la solidez de <strong class="text-cobalt-300 font-medium">Django</strong> y <strong class="text-cobalt-300 font-medium">Laravel</strong> en el backend.
+        </p>
+      </div>
+
+      <!-- Stack organizado por disciplina -->
+      <div data-reveal class="lg:col-span-6 space-y-8">
+        {
+          STACK_GROUPS.map((group) => (
+            <div class="rounded-2xl border border-white/10 bg-ink-900/70 p-6">
+              <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/45 mb-5">
+                {group.label}
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                {group.items.map((tech) => (
+                  <div class="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/3 px-3 py-2 text-xs font-medium text-white/80 transition-colors duration-300 hover:border-cobalt-400/50 hover:text-white">
+                    {TECH_ICONS[tech] && (
+                      <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center" set:html={TECH_ICONS[tech]} />
+                    )}
+                    <span>{tech}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer / Contacto -->
+<footer
+  id="contacto"
+  data-surface="dark"
+  class="relative bg-ink-950 text-paper-50 border-t border-white/10 pt-24 pb-12 px-6 md:px-10"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 border-b border-white/10">
+      <div class="max-w-2xl">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cobalt-300 mb-4">
+          05 / Contacto
+        </p>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.03] text-white">
+          ¿Construimos algo juntos?
+        </h2>
+        <p class="mt-4 text-base text-white/60">
+          Abierto a oportunidades como desarrollador Full Stack / Frontend y proyectos freelance.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="mailto:luisrodrgzc@gmail.com"
+          class="inline-flex items-center gap-2.5 rounded-full bg-cobalt-500 px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:bg-cobalt-400"
+        >
+          <span>luisrodrgzc@gmail.com</span>
+          <span>↗</span>
+        </a>
+        <a
+          href="https://wa.me/+584245264830"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-pill-dark inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <span>WhatsApp</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs text-white/40">
+      <p>© 2026 Luis Rodríguez · Hecho con Astro, GSAP & Lenis</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://github.com/Luisrc07" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/luisrodrguezc/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="https://discord.com/users/836390258140512266" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Discord</a>
+        <a href="#inicio" class="text-cobalt-300 hover:text-white transition-colors">Volver arriba ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>

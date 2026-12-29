@@ -1,1 +1,177 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink-950: #080a0f;
+  --color-ink-900: #0e121b;
+  --color-ink-800: #171d2b;
+  --color-paper-50: #f4f5f7;
+  --color-paper-100: #e9ecf1;
+  --color-cobalt-500: #2563eb;
+  --color-cobalt-400: #3b82f6;
+  --color-cobalt-300: #60a5fa;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink-950);
+    color: #f4f5f7;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto; /* Lenis maneja el smooth scroll */
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt-500);
+    color: #ffffff;
+  }
+}
+
+/* Utilidades de tipografía y máscaras para animaciones GSAP */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* Efecto Liquid Glass cristalino estilo iOS para el Navbar flotante */
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(15, 20, 32, 0.22) 100%
+  );
+  backdrop-filter: blur(11px) saturate(185%) brightness(1.08);
+  -webkit-backdrop-filter: blur(11px) saturate(185%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 34px -12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-nav[data-nav-surface="light"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
+  -webkit-backdrop-filter: blur(11px) saturate(185%) brightness(1.04);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 30px -10px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.05);
+}
+
+/* Píldora activa deslizante tipo iOS Liquid Glass */
+.nav-liquid-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(96, 165, 250, 0.16) 55%,
+    rgba(37, 99, 235, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 4px 16px -4px rgba(37, 99, 235, 0.38),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 2px 0 rgba(37, 99, 235, 0.18);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.glass-nav[data-nav-surface="light"] .nav-liquid-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(239, 246, 255, 0.52) 100%
+  );
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  box-shadow:
+    0 4px 14px -4px rgba(37, 99, 235, 0.2),
+    0 1px 4px 0 rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Efecto vidrio sutil para botones/pills sobre oscuro */
+.glass-pill-dark {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Grilla arquitectónica sutil (estilo Augen / técnico) */
+.bg-arch-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-arch-grid-light {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 18, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 18, 0.04) 1px, transparent 1px);
+}
+
+/* Ocultar scrollbar en contenedores táctiles */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Colores oficiales de marca para íconos de tecnologías (adaptados a superficie clara/oscura) */
+.tech-brand-icon {
+  color: var(--brand-light);
+}
+
+[data-surface="dark"] .tech-brand-icon {
+  color: var(--brand-dark);
+}
+
+/* Scrollbar global minimalista */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #232c3d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}

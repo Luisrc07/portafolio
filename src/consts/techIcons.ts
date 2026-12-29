@@ -4,6 +4,7 @@ import {
   siAstro,
   siDotnet,
   siJavascript,
+  siTypescript,
   siLaravel,
   siDjango,
   siTailwindcss,
@@ -21,8 +22,17 @@ import {
   siAngular,
   siBootstrap,
   siNetapp,
-  
-} from 'simple-icons/icons';
+  siFastapi,
+  siDocker,
+  siCloudflare,
+  siNx,
+  siStorybook,
+  siMui,
+  siPayloadcms,
+  siNestjs,
+  siPrisma,
+  siExpo,
+} from 'simple-icons';
 
 // Material Design Icons (Apache 2.0) path for a neutral C# badge
 const CSHARP_ICON_PATH =
@@ -32,34 +42,54 @@ const CSHARP_ICON_PATH =
 const WINDOWS_ICON_PATH =
   'M0 3.449 9.651 2.14v9.52H0Zm11.379-1.54L23.65.002v11.34H11.38Zm-11.38 12.64h9.65v9.522l-9.65-1.308Zm11.379.883H23.65V24L11.38 22.69Z';
 
+const brandSvg = (path: string, label: string, lightHex: string, darkHex?: string) =>
+  `<svg viewBox="0 0 24 24" fill="currentColor" class="tech-brand-icon w-full h-full" style="--brand-light:${lightHex};--brand-dark:${darkHex ?? lightHex};" aria-label="${label}"><path d="${path}"/></svg>`;
+
+const siSvg = (icon: { path: string; hex: string }, label: string, darkHex?: string) =>
+  brandSvg(icon.path, label, `#${icon.hex}`, darkHex);
+
 export const TECH_ICONS: Record<string, string> = {
-  // Basados en Simple Icons (oficiales o ampliamente aceptados)
-
   // Bases de datos
-  PostgreSQL: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="PostgreSQL"><path d="${siPostgresql.path}"/></svg>`,
-  MySQL: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="MySQL"><path d="${siMysql.path}"/></svg>`,
+  PostgreSQL: siSvg(siPostgresql, 'PostgreSQL', '#60A5FA'),
+  MySQL: siSvg(siMysql, 'MySQL', '#60A5FA'),
+  Prisma: siSvg(siPrisma, 'Prisma', '#FFFFFF'),
 
-  // Frameworks / Librerías
-  Astro: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Astro"><path d="${siAstro.path}"/></svg>`,
-  JavaScript: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="JavaScript"><path d="${siJavascript.path}"/></svg>`,
-  Laravel: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Laravel"><path d="${siLaravel.path}"/></svg>`,
-  Django: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Django"><path d="${siDjango.path}"/></svg>`,
-  Tailwind: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Tailwind CSS"><path d="${siTailwindcss.path}"/></svg>`,
-  'Node.js': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Node.js"><path d="${siNodedotjs.path}"/></svg>`,
-  'Vue.js': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Vue.js"><path d="${siVuedotjs.path}"/></svg>`,
-  Express: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Express"><path d="${siExpress.path}"/></svg>`,
-  React: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="React"><path d="${siReact.path}"/></svg>`,
-  Stripe: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Stripe"><path d="${siStripe.path}"/></svg>`,
-  'Next.js': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Next.js"><path d="${siNextdotjs.path}"/></svg>`,
-  'Sanity CMS': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Sanity"><path d="${siSanity.path}"/></svg>`,
-  HTML5: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="HTML5"><path d="${siHtml5.path}"/></svg>`,
-  CSS: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="CSS"><path d="${siCss.path}"/></svg>`,
-  Python: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Python"><path d="${siPython.path}"/></svg>`,
-  PHP: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="PHP"><path d="${siPhp.path}"/></svg>`,
-  'C#': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="C#"><path d="${CSHARP_ICON_PATH}"/></svg>`,
-  Angular: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Angular"><path d="${siAngular.path}"/></svg>`,
-  Bootstrap: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Bootstrap"><path d="${siBootstrap.path}"/></svg>`,
-  'Windows Forms': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="Windows Forms"><path d="${WINDOWS_ICON_PATH}"/></svg>`,
-  '.NET': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label=".NET"><path d="${siDotnet.path}"/></svg>`,
-  'NetApp': `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-label="NetApp"><path d="${siNetapp.path}"/></svg>`,
-  };
+  // Frontend & Mobile
+  Astro: siSvg(siAstro, 'Astro'),
+  'Next.js': siSvg(siNextdotjs, 'Next.js', '#FFFFFF'),
+  React: siSvg(siReact, 'React'),
+  'React Native': siSvg(siReact, 'React Native'),
+  Expo: siSvg(siExpo, 'Expo', '#FFFFFF'),
+  TypeScript: siSvg(siTypescript, 'TypeScript'),
+  JavaScript: siSvg(siJavascript, 'JavaScript'),
+  Tailwind: siSvg(siTailwindcss, 'Tailwind CSS'),
+  Angular: siSvg(siAngular, 'Angular'),
+  'Vue.js': siSvg(siVuedotjs, 'Vue.js'),
+  MUI: siSvg(siMui, 'Material UI'),
+  Storybook: siSvg(siStorybook, 'Storybook'),
+  Bootstrap: siSvg(siBootstrap, 'Bootstrap'),
+  HTML5: siSvg(siHtml5, 'HTML5'),
+  CSS: siSvg(siCss, 'CSS'),
+
+  // Backend, CMS & Cloud
+  FastAPI: siSvg(siFastapi, 'FastAPI'),
+  Django: siSvg(siDjango, 'Django', '#44B78B'),
+  Python: siSvg(siPython, 'Python', '#60A5FA'),
+  NestJS: siSvg(siNestjs, 'NestJS'),
+  Laravel: siSvg(siLaravel, 'Laravel'),
+  PHP: siSvg(siPhp, 'PHP', '#A5B4FC'),
+  'Node.js': siSvg(siNodedotjs, 'Node.js'),
+  Express: siSvg(siExpress, 'Express', '#FFFFFF'),
+  'Payload CMS': siSvg(siPayloadcms, 'Payload CMS', '#FFFFFF'),
+  Nx: siSvg(siNx, 'Nx', '#FFFFFF'),
+  Docker: siSvg(siDocker, 'Docker'),
+  Cloudflare: siSvg(siCloudflare, 'Cloudflare'),
+  Stripe: siSvg(siStripe, 'Stripe'),
+  'Sanity CMS': siSvg(siSanity, 'Sanity'),
+
+  // Desktop / Otros
+  'C#': brandSvg(CSHARP_ICON_PATH, 'C#', '#239120', '#4ADE80'),
+  '.NET': siSvg(siDotnet, '.NET', '#A78BFA'),
+  'Windows Forms': brandSvg(WINDOWS_ICON_PATH, 'Windows Forms', '#0078D6', '#38BDF8'),
+  NetApp: siSvg(siNetapp, 'NetApp'),
+};

@@ -1,0 +1,134 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ProjectItem } from '../../data/projects';
+import { TECH_ICONS } from '../../consts/techIcons';
+
+interface Props {
+  project: ProjectItem;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+
+const optimizedCover = project.image
+  ? await getImage({ src: project.image, format: 'webp', quality: 95, width: 1920 })
+  : null;
+
+const optimizedGallery = project.gallery
+  ? await Promise.all(
+      project.gallery.map(async (item) => {
+        const opt = await getImage({ src: item.image, format: 'webp', quality: 95, width: 1920 });
+        return { src: opt.src, caption: item.caption };
+      })
+    )
+  : [];
+
+const serializedProject = JSON.stringify({
+  ...project,
+  imageSrc: optimizedCover?.src ?? null,
+  galleryItems: optimizedGallery,
+  tagItems: project.tags.map((name) => ({
+    name,
+    icon: TECH_ICONS[name] ?? null,
+  })),
+});
+---
+
+<article
+  data-project-card
+  data-category={project.category}
+  data-original-index={index}
+  class="wheel-card group absolute left-1/2 top-1/2 w-[84vw] sm:w-110 md:w-125 lg:w-132 flex flex-col justify-between rounded-2xl border border-ink-950/10 bg-white overflow-hidden will-change-transform"
+>
+  <!-- Área visual principal -->
+  <div class="relative aspect-16/10 w-full overflow-hidden bg-ink-950">
+    {
+      project.image ? (
+        <Image
+          src={project.image}
+          alt={`Vista previa de ${project.title}`}
+          width={1600}
+          quality={95}
+          draggable="false"
+          data-card-media
+          class="h-full w-full object-cover object-top scale-105 transition-transform duration-700 ease-out group-hover:scale-110 will-change-transform"
+        />
+      ) : (
+        <div
+          data-card-media
+          class="relative h-full w-full bg-ink-950 bg-arch-grid p-7 flex flex-col justify-between overflow-hidden will-change-transform"
+        >
+          <div
+            class="pointer-events-none absolute -right-10 -bottom-10 h-52 w-52 rounded-full opacity-45 blur-3xl"
+            style="background: radial-gradient(circle, rgba(37,99,235,0.75) 0%, rgba(8,10,15,0) 70%);"
+          />
+          <div class="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
+            <span>{project.accentLabel}</span>
+            <span>{project.year}</span>
+          </div>
+          <div>
+            <p class="font-mono-tech text-[11px] text-cobalt-300 mb-1.5">{project.organization}</p>
+            <p class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight">
+              {project.title}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 font-mono-tech text-[10px] text-white/45">
+            <span class="h-1.5 w-1.5 rounded-full bg-cobalt-400" />
+            <span>{project.tags.slice(0, 3).join(' · ')}</span>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+      <span class="rounded-full bg-white/90 backdrop-blur-md px-3 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-ink-950 border border-ink-950/10">
+        {project.index} · {project.category === 'corporativo' ? 'Corporativo' : 'Universidad'}
+      </span>
+    </div>
+
+    <span class="absolute top-3.5 right-3.5 rounded-full bg-ink-950/75 backdrop-blur-md px-2.5 py-1 font-mono-tech text-[10px] text-white/85">
+      {project.year}
+    </span>
+  </div>
+
+  <!-- Contenido -->
+  <div class="p-5 sm:p-6 flex flex-col grow justify-between bg-white">
+    <div>
+      <p class="font-mono-tech text-[10px] uppercase tracking-wider text-ink-950/45 mb-1">
+        {project.organization}
+      </p>
+      <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
+        {project.title}
+      </h3>
+      <p class="mt-2 text-xs sm:text-sm leading-relaxed text-ink-950/65 line-clamp-2">
+        {project.summary}
+      </p>
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-ink-950/8 flex items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5">
+        {
+          project.tags.slice(0, 3).map((tag) => (
+            <span class="inline-flex items-center gap-1.5 rounded-md bg-paper-100 px-2.5 py-1 font-mono-tech text-[10px] text-ink-950/75">
+              {TECH_ICONS[tag] && (
+                <span class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center" set:html={TECH_ICONS[tag]} />
+              )}
+              <span>{tag}</span>
+            </span>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        class="open-case-btn inline-flex items-center gap-1.5 rounded-full bg-ink-950 px-3.5 py-1.5 text-[11px] font-medium text-white hover:bg-cobalt-500 transition-colors shrink-0 cursor-pointer"
+        data-project-json={serializedProject}
+      >
+        <span>Ver detalle</span>
+        <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>

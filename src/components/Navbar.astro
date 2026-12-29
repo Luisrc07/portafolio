@@ -1,0 +1,83 @@
+---
+import { PROJECTS } from '../data/projects';
+
+const projectCount = String(PROJECTS.length).padStart(2, '0');
+
+const navItems = [
+  { title: 'Inicio', id: 'inicio', href: '#inicio' },
+  { title: 'Proyectos', id: 'proyectos', href: '#proyectos', count: projectCount },
+  { title: 'Experiencia', id: 'experiencia', href: '#experiencia' },
+  { title: 'Sobre mí', id: 'sobre-mi', href: '#sobre-mi' },
+];
+---
+
+<header class="fixed top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+  <nav
+    id="main-nav"
+    data-nav-surface="dark"
+    aria-label="Navegación principal"
+    class="glass-nav group/nav pointer-events-auto relative flex items-center gap-0.5 sm:gap-1 rounded-full p-1.5 text-xs sm:text-sm font-medium text-white/65 data-[nav-surface=light]:text-ink-950/60"
+  >
+    <!-- Píldora líquida deslizante (Liquid Glass / iOS) que sigue la sección activa -->
+    <div id="nav-links-track" class="relative flex items-center gap-0.5 sm:gap-1">
+      <span
+        id="nav-active-pill"
+        aria-hidden="true"
+        class="nav-liquid-pill pointer-events-none absolute top-0 bottom-0 left-0 rounded-full opacity-0 will-change-transform"
+      ></span>
+
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link={item.id}
+            class="nav-link relative z-10 flex items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-1.5 transition-colors duration-300 hover:text-white group-data-[nav-surface=light]/nav:hover:text-ink-950"
+          >
+            <span>{item.title}</span>
+            {item.count && (
+              <span class="nav-count font-mono-tech text-[10px] opacity-65">[{item.count}]</span>
+            )}
+          </a>
+        ))
+      }
+    </div>
+
+    <span
+      class="mx-1 hidden sm:block h-4 w-px bg-white/15 group-data-[nav-surface=light]/nav:bg-ink-950/15"
+      aria-hidden="true"
+    ></span>
+
+    <a
+      href="#contacto"
+      data-nav-cta="contacto"
+      class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-cobalt-500 px-3.5 py-1.5 text-xs font-medium text-white shadow-[0_4px_14px_-2px_rgba(37,99,235,0.55)] transition-all duration-300 hover:bg-cobalt-400"
+    >
+      <span>Contacto</span>
+      <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </nav>
+</header>
+
+<style>
+  .nav-link.is-active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .nav-link.is-active .nav-count {
+    opacity: 1;
+    color: #bfdbfe;
+  }
+
+  :global([data-nav-surface="light"]) .nav-link.is-active {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  :global([data-nav-surface="light"]) .nav-link.is-active .nav-count {
+    opacity: 1;
+    color: #2563eb;
+  }
+</style>
