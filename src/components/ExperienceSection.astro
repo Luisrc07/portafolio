@@ -9,8 +9,8 @@ import { TECH_ICONS } from '../consts/techIcons';
   class="relative bg-white text-ink-950 border-t border-ink-950/10 py-24 md:py-32 px-6 md:px-10"
 >
   <div class="mx-auto w-full max-w-6xl">
-    <!-- Cabecera -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ink-950/10 pb-8 mb-16">
+    <!-- Cabecera editorial -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-4">
       <div>
         <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cobalt-500 mb-3">
           03 / Trayectoria
@@ -20,88 +20,235 @@ import { TECH_ICONS } from '../consts/techIcons';
         </h2>
       </div>
       <p class="max-w-md text-sm md:text-base text-ink-950/60 leading-relaxed">
-        Experiencia real construyendo sistemas empresariales en producción y soluciones integrales desde el diseño de base de datos hasta la interfaz.
+        Sistemas empresariales en producción, plataformas web/móvil y arquitectura de producto. Selecciona cualquier etapa para leer el detalle.
       </p>
     </div>
 
-    <!-- Lista editorial en 2 columnas -->
-    <div class="divide-y divide-ink-950/10">
+    <!-- Índice Editorial Cinético (cero tarjetas, líneas puras + barrido direccional) -->
+    <div id="kinetic-exp-list" class="kinetic-exp-list border-y border-ink-950/12 divide-y divide-ink-950/12">
       {
-        EXPERIENCES.map((exp, idx) => (
-          <article
-            data-reveal
-            class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-12 first:pt-0 last:pb-0"
-          >
-            <!-- Izquierda: Metadatos -->
-            <div class="lg:col-span-4 space-y-2">
-              <p class="font-mono-tech text-xs uppercase tracking-wider text-cobalt-500">
-                {String(idx + 1).padStart(2, '0')} · {exp.date}
-              </p>
-              <h3 class="font-display text-2xl font-semibold tracking-tight text-ink-950">
-                {exp.company}
-              </h3>
-              <p class="text-sm font-medium text-ink-950/75">{exp.role}</p>
-              <p class="font-mono-tech text-[11px] uppercase tracking-wider text-ink-950/45 pt-1">
-                {exp.location} · {exp.type}
-              </p>
-            </div>
+        EXPERIENCES.map((exp, idx) => {
+          const isFirst = idx === 0;
+          const num = String(idx + 1).padStart(2, '0');
+          return (
+            <article
+              data-exp-row
+              data-reveal
+              class:list={['kinetic-exp-row relative', isFirst && 'is-open']}
+            >
+              <!-- Barrido sutil direccional (entra desde arriba o abajo según el cursor) -->
+              <div class="kinetic-curtain pointer-events-none absolute inset-0 bg-cobalt-500/[0.035]" aria-hidden="true" />
 
-            <!-- Derecha: Impacto, stack y enlaces -->
-            <div class="lg:col-span-8 space-y-6">
-              <p class="text-base md:text-lg leading-relaxed text-ink-950/85">
-                {exp.summary}
-              </p>
+              <!-- Cabecera clicable de la fila -->
+              <button
+                type="button"
+                data-exp-trigger
+                aria-expanded={isFirst ? 'true' : 'false'}
+                class="relative z-10 w-full text-left py-7 md:py-9 px-2 sm:px-4 flex items-center justify-between gap-6 cursor-pointer group"
+              >
+                <div class="flex items-baseline gap-5 sm:gap-8 min-w-0">
+                  <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500 shrink-0">
+                    {num}
+                  </span>
 
-              <div class="rounded-xl bg-cobalt-500/5 border border-cobalt-500/15 px-4 py-3 text-sm leading-relaxed text-ink-950/80">
-                <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em] text-cobalt-500 mr-2">
-                  Valor aportado
-                </span>
-                <span>{exp.impact}</span>
-              </div>
-
-              <ul class="space-y-4 text-sm md:text-[15px] leading-relaxed text-ink-950/70">
-                {exp.achievements.map((item) => (
-                  <li class="flex gap-3">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-500" />
-                    <span>
-                      <strong class="font-semibold text-ink-950">{item.title}:</strong> {item.detail}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <div class="flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech) => (
-                    <span class="inline-flex items-center gap-1.5 rounded-md bg-paper-50 border border-ink-950/8 px-2.5 py-1 font-mono-tech text-[11px] text-ink-950/75">
-                      {TECH_ICONS[tech] && (
-                        <span class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center" set:html={TECH_ICONS[tech]} />
-                      )}
-                      <span>{tech}</span>
-                    </span>
-                  ))}
+                  <div class="min-w-0">
+                    <h3 class="kinetic-title font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.025em] leading-[1.08] text-ink-950">
+                      {exp.company}
+                    </h3>
+                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-[11px] uppercase tracking-wider text-ink-950/45">
+                      <span class="text-ink-950/70">{exp.role}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{exp.type}</span>
+                      <span class="sm:hidden" aria-hidden="true">·</span>
+                      <span class="sm:hidden text-cobalt-500">{exp.date}</span>
+                    </div>
+                  </div>
                 </div>
 
-                {exp.links && (
-                  <div class="flex flex-wrap gap-3">
-                    {exp.links.map((link) => (
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-ink-950 hover:text-cobalt-500 transition-colors"
-                      >
-                        <span>{link.label}</span>
-                        <span>↗</span>
-                      </a>
-                    ))}
+                <div class="flex items-center gap-5 shrink-0">
+                  <span class="hidden sm:inline font-mono-tech text-xs tracking-wider text-ink-950/50">
+                    {exp.date}
+                  </span>
+                  <span
+                    class="kinetic-plus inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-950/15 text-ink-950/70 transition-all duration-400 group-hover:border-cobalt-500 group-hover:text-cobalt-500"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M8 2.5v11M2.5 8h11" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+
+              <!-- Cuerpo editorial desplegable (sin cajas, retícula limpia) -->
+              <div class="kinetic-body relative z-10">
+                <div class="kinetic-body-inner">
+                  <div class="pb-10 pt-2 pl-2 sm:pl-16 pr-2 sm:pr-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Columna izquierda: Resumen, Impacto y Stack -->
+                    <div class="lg:col-span-5 space-y-6">
+                      <p class="text-sm sm:text-base leading-relaxed text-ink-950/85">
+                        {exp.summary}
+                      </p>
+
+                      <div class="border-l-2 border-cobalt-500 pl-4 space-y-1">
+                        <p class="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-cobalt-500">
+                          Valor aportado
+                        </p>
+                        <p class="text-xs sm:text-sm leading-relaxed text-ink-950/70">
+                          {exp.impact}
+                        </p>
+                      </div>
+
+                      <!-- Stack con logos oficiales a color (formato editorial limpio) -->
+                      <div class="pt-2 space-y-2.5">
+                        <p class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-ink-950/40">
+                          Stack aplicado
+                        </p>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2">
+                          {exp.technologies.map((tech) => (
+                            <span class="inline-flex items-center gap-1.5 font-mono-tech text-xs text-ink-950/75">
+                              {TECH_ICONS[tech] && (
+                                <span
+                                  class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
+                                  set:html={TECH_ICONS[tech]}
+                                />
+                              )}
+                              <span>{tech}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {exp.links && (
+                        <div class="pt-1 flex flex-wrap gap-4">
+                          {exp.links.map((link) => (
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-ink-950 border-b border-ink-950/30 pb-0.5 hover:border-cobalt-500 hover:text-cobalt-500 transition-colors"
+                            >
+                              <span>{link.label}</span>
+                              <span>↗</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <!-- Columna derecha: Logros técnicos detallados -->
+                    <ul class="lg:col-span-7 space-y-4 text-sm md:text-[15px] leading-relaxed text-ink-950/70">
+                      {exp.achievements.map((item) => (
+                        <li class="flex gap-3.5">
+                          <span class="mt-2.5 h-px w-3.5 shrink-0 bg-cobalt-500" aria-hidden="true" />
+                          <span>
+                            <strong class="font-semibold text-ink-950">{item.title}:</strong> {item.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                )}
+                </div>
               </div>
-            </div>
-          </article>
-        ))
+            </article>
+          );
+        })
       }
     </div>
   </div>
 </section>
+
+<style>
+  /* Atenuación sutil de filas no enfocadas solo en dispositivos con hover real */
+  @media (hover: hover) {
+    .kinetic-exp-list:hover .kinetic-exp-row:not(:hover):not(.is-open) {
+      opacity: 0.42;
+    }
+  }
+
+  .kinetic-exp-row {
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .kinetic-curtain {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .kinetic-exp-row[data-enter-from="top"] .kinetic-curtain {
+    transform-origin: top;
+  }
+
+  .kinetic-exp-row[data-enter-from="bottom"] .kinetic-curtain {
+    transform-origin: bottom;
+  }
+
+  .kinetic-exp-row:hover .kinetic-curtain,
+  .kinetic-exp-row.is-open .kinetic-curtain {
+    transform: scaleY(1);
+  }
+
+  .kinetic-title {
+    transition:
+      transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.3s ease;
+  }
+
+  .kinetic-exp-row:hover .kinetic-title,
+  .kinetic-exp-row.is-open .kinetic-title {
+    transform: translateX(10px);
+    color: var(--color-cobalt-500);
+  }
+
+  .kinetic-exp-row.is-open .kinetic-plus {
+    transform: rotate(45deg);
+    border-color: var(--color-cobalt-500);
+    color: var(--color-cobalt-500);
+  }
+
+  .kinetic-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .kinetic-exp-row.is-open .kinetic-body {
+    grid-template-rows: 1fr;
+  }
+
+  .kinetic-body-inner {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-exp-row]'));
+
+  rows.forEach((row) => {
+    const trigger = row.querySelector<HTMLButtonElement>('[data-exp-trigger]');
+
+    // Detecta si el cursor entra desde arriba o desde abajo para orientar el barrido
+    row.addEventListener('mouseenter', (e) => {
+      const rect = row.getBoundingClientRect();
+      const fromTop = e.clientY - rect.top < rect.height / 2;
+      row.dataset.enterFrom = fromTop ? 'top' : 'bottom';
+    });
+
+    trigger?.addEventListener('click', () => {
+      const willOpen = !row.classList.contains('is-open');
+
+      rows.forEach((other) => {
+        const isTarget = other === row && willOpen;
+        other.classList.toggle('is-open', isTarget);
+        const btn = other.querySelector<HTMLButtonElement>('[data-exp-trigger]');
+        btn?.setAttribute('aria-expanded', String(isTarget));
+      });
+
+      // Actualiza ScrollTrigger al terminar la transición de altura
+      window.setTimeout(() => ScrollTrigger.refresh(), 540);
+    });
+  });
+</script>

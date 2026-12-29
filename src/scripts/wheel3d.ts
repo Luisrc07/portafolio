@@ -36,6 +36,14 @@ export function initProjectWheel3D() {
   let visibleCards: HTMLElement[] = [...allCards];
   let dotButtons: HTMLButtonElement[] = [];
 
+  // Cachea el elemento multimedia de cada tarjeta para evitar querySelector en cada frame
+  const mediaByCard = new Map<HTMLElement, HTMLElement | null>(
+    allCards.map((card) => [card, card.querySelector<HTMLElement>('[data-card-media]')])
+  );
+
+  // Cachea el ancho de ventana para no forzar reflows en cada frame
+  let viewportWidth = window.innerWidth;
+
   const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
 
   // Resistencia elástica (rubber-band) cuando se arrastra más allá de los límites
@@ -92,8 +100,8 @@ export function initProjectWheel3D() {
     const total = visibleCards.length;
     if (total === 0) return;
 
-    const isMobile = window.innerWidth < 640;
-    const isTablet = window.innerWidth < 1024;
+    const isMobile = viewportWidth < 640;
+    const isTablet = viewportWidth < 1024;
     const radiusX = (isMobile ? 230 : isTablet ? 345 : 445) * introSpread;
     const depthZ = isMobile ? 200 : 330;
     const maxAngle = isMobile ? 22 : 30;
@@ -105,15 +113,14 @@ export function initProjectWheel3D() {
       const isFront = absOffset < 0.42;
 
       const angleRad = clamp(offset * 0.62, -1.35, 1.35);
-      const x = (Math.sin(angleRad) * radiusX + offset * (isMobile ? 24 : 58) * introSpread);
+      const x = Math.sin(angleRad) * radiusX + offset * (isMobile ? 24 : 58) * introSpread;
       const z = (Math.cos(Math.min(absOffset, 2.6) * 0.88) - 1) * depthZ + (isFront ? 24 : 0);
       const y = Math.min(absOffset, 2.5) * 18;
       const baseRotateY = clamp(-offset * maxAngle * introSpread, -52, 52);
       const rotateY = baseRotateY + dynamicLean + (isFront ? currentTiltY : 0);
       const rotateX = isFront ? currentTiltX : 0;
       const scale = clamp(1 - absOffset * 0.13, 0.72, 1) * (0.92 + 0.08 * introSpread);
-      const opacity = absOffset > 2.35 ? 0 : clamp(1 - absOffset * 0.36, 0.16, 1) * introSpread;
-      const blur = prefersReducedMotion || absOffset < 0.35 ? 0 : Math.min(2.4, (absOffset - 0.35) * 1.35);
+      const opacity = absOffset > 2.35 ? 0 : clamp(1 - absOffset * 0.36, 0.18, 1) * introSpread;
       const zIndex = Math.round(50 - absOffset * 10);
 
       gsap.set(card, {
@@ -127,15 +134,15 @@ export function initProjectWheel3D() {
         scale,
         opacity,
         zIndex,
-        filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none',
+        force3D: true,
         pointerEvents: absOffset > 1.85 ? 'none' : 'auto',
       });
 
-      // Parallax sutil de la imagen/portada interna según la posición en el arco
-      const media = card.querySelector<HTMLElement>('[data-card-media]');
+      // Parallax sutil de la imagen/portada interna (solo GPU transform)
+      const media = mediaByCard.get(card);
       if (media && !prefersReducedMotion) {
-        const parallaxX = clamp(offset * -18, -28, 28);
-        gsap.set(media, { x: parallaxX });
+        const parallaxX = clamp(offset * -16, -24, 24);
+        gsap.set(media, { x: parallaxX, force3D: true });
       }
 
       card.classList.toggle('is-front', isFront);
@@ -193,6 +200,7 @@ export function initProjectWheel3D() {
 
   gsap.ticker.add(tick);
   window.addEventListener('resize', () => {
+    viewportWidth = window.innerWidth;
     needsRender = true;
   });
 
