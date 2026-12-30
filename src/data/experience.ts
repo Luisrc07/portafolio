@@ -65,8 +65,8 @@ export const EXPERIENCES: ExperienceItem[] = [
           en: 'AI Automation & Omnichannel Client Communication',
         },
         detail: {
-          es: 'Integré lectura automática de documentos de aseguradoras mediante IA para evitar transcripciones manuales, sincronización automática de la tasa BCV, atención al cliente conectada a WhatsApp (Chatwoot), seguimiento de correos rebotados para no perder renovaciones y almacenamiento seguro de documentos en AWS S3.',
-          en: 'Integrated AI-powered reading of insurer documents to eliminate manual data entry, automatic BCV exchange rate sync, WhatsApp customer support via Chatwoot, email bounce tracking to prevent missed renewals, and secure cloud document storage on AWS S3.',
+          es: 'Integré lectura automática de documentos de aseguradoras mediante IA para evitar transcripciones manuales, sincronización automática de la tasa BCV, atención al cliente conectada a WhatsApp (Chatwoot), envío transaccional y seguimiento de correos/rebotes con AWS SES para no perder renovaciones, y almacenamiento seguro de pólizas y archivos en buckets de AWS S3.',
+          en: 'Integrated AI-powered reading of insurer documents to eliminate manual data entry, automatic BCV exchange rate sync, WhatsApp customer support via Chatwoot, transactional email delivery and bounce tracking with AWS SES to prevent missed renewals, and secure storage of policies and documents in AWS S3 buckets.',
         },
       },
       {
@@ -81,12 +81,12 @@ export const EXPERIENCES: ExperienceItem[] = [
       },
       {
         title: {
-          es: 'Autonomía editorial, reportes en PDF y seguridad corporativa en la nube',
-          en: 'Editorial Autonomy, PDF Reports & Cloud Corporate Security',
+          es: 'Autonomía editorial, infraestructura AWS y seguridad corporativa',
+          en: 'Editorial Autonomy, AWS Infrastructure & Corporate Security',
         },
         detail: {
-          es: 'Implementé el gestor de contenidos corporativo (Payload CMS + PostgreSQL) para que el equipo administre piezas de publicidad regulada, genere actas e informes oficiales en PDF sin ayuda técnica y sincronice con Meta; además de herramientas internas en Cloudflare protegidas con acceso restringido (Zero Trust) y despliegues automáticos.',
-          en: 'Implemented the corporate CMS (Payload CMS + PostgreSQL) so staff can manage regulated advertising assets, generate official PDF minutes/reports without developer help, and sync with Meta—plus internal Cloudflare tools protected by Zero Trust access and automated deployments.',
+          es: 'Implementé el gestor de contenidos corporativo (Payload CMS + PostgreSQL) para que el equipo administre piezas de publicidad regulada, genere actas e informes oficiales en PDF sin ayuda técnica y sincronice con Meta; operando servicios en la nube con AWS Lightsail, buckets S3 y AWS SES, además de herramientas internas en Cloudflare protegidas con acceso restringido (Zero Trust).',
+          en: 'Implemented the corporate CMS (Payload CMS + PostgreSQL) so staff can manage regulated advertising assets, generate official PDF minutes/reports without developer help, and sync with Meta—operating cloud services on AWS Lightsail, S3 buckets, and AWS SES alongside internal Cloudflare tools protected by Zero Trust access.',
         },
       },
       {
@@ -107,7 +107,7 @@ export const EXPERIENCES: ExperienceItem[] = [
         label: { es: 'Sitio Web', en: 'Website' },
       },
     ],
-    technologies: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Astro', 'Payload CMS', 'Nx', 'Cloudflare', 'Docker'],
+    technologies: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Astro', 'Payload CMS', 'AWS S3', 'AWS Lightsail', 'AWS SES', 'Cloudflare', 'Docker'],
   },
   {
     date: {
@@ -165,16 +165,16 @@ export const EXPERIENCES: ExperienceItem[] = [
       },
       {
         title: {
-          es: 'Empaquetado móvil y estabilidad continua del sistema',
-          en: 'Mobile Release Pipeline & Continuous System Stability',
+          es: 'Infraestructura en la nube (AWS), empaquetado móvil y estabilidad',
+          en: 'Cloud Infrastructure (AWS), Mobile Releases & Stability',
         },
         detail: {
-          es: 'Configuré la generación de versiones Android en la nube (EAS), la integración segura de credenciales de Firebase y la estabilización de pruebas automatizadas (Vitest) para publicar actualizaciones con confianza.',
-          en: 'Configured cloud Android builds (EAS), secure Firebase credential integration, and stabilized automated test suites (Vitest) to ship updates reliably.',
+          es: 'Operación de la plataforma sobre AWS Lightsail, gestión segura de archivos e imágenes de afiliados en buckets de AWS S3 y envío confiable de correos transaccionales (recuperación de contraseña y avisos) con AWS SES; además de compilaciones Android en la nube (EAS), Firebase y pruebas automatizadas con Vitest.',
+          en: 'Operated the platform on AWS Lightsail, managed secure member files and profile photos in AWS S3 buckets, and handled reliable transactional emails (password recovery and notices) via AWS SES—alongside cloud Android builds (EAS), Firebase, and automated Vitest test suites.',
         },
       },
     ],
-    technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Tailwind'],
+    technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'React Native', 'Expo', 'AWS S3', 'AWS Lightsail', 'AWS SES', 'TypeScript'],
   },
   {
     date: {
@@ -254,7 +254,7 @@ export const STACK_GROUPS: StackGroup[] = [
   },
   {
     label: { es: 'Backend, Datos & Cloud', en: 'Backend, Data & Cloud' },
-    items: ['FastAPI', 'Django', 'Python', 'Laravel', 'PostgreSQL', 'MySQL', 'Docker', 'Cloudflare'],
+    items: ['FastAPI', 'Django', 'NestJS', 'Python', 'Laravel', 'PostgreSQL', 'MySQL', 'AWS S3', 'AWS Lightsail', 'AWS SES', 'Docker', 'Cloudflare'],
   },
   {
     label: { es: 'IA & Herramientas Agénticas', en: 'AI & Agentic Tools' },

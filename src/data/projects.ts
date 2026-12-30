@@ -173,8 +173,8 @@ export const PROJECTS: ProjectItem[] = [
         en: '360° brokerage operations in one place: manages client portfolios (with Excel bulk import), policies, receipts, claims, commission tracking, certificates, health/auto quotes, sales follow-ups, and executive reports.',
       },
       {
-        es: 'Ahorro operativo con Inteligencia Artificial e integraciones: lectura automática de documentos de aseguradoras con IA para reducir errores de carga, actualización diaria de tasa BCV, atención omnicanal integrada con WhatsApp/Chatwoot, control de correos rebotados y resguardo seguro de archivos en la nube (AWS S3).',
-        en: 'Operational efficiency via AI & integrations: AI-powered extraction of insurer documents to cut manual entry errors, daily BCV exchange rate sync, integrated WhatsApp/Chatwoot messaging, email bounce tracking, and secure cloud file storage (AWS S3).',
+        es: 'Ahorro operativo con Inteligencia Artificial e integraciones: lectura automática de documentos de aseguradoras con IA para reducir errores de carga, actualización diaria de tasa BCV, atención omnicanal integrada con WhatsApp/Chatwoot, envío y seguimiento de correos/rebotes con AWS SES y resguardo seguro de pólizas y archivos en buckets de AWS S3.',
+        en: 'Operational efficiency via AI & integrations: AI-powered extraction of insurer documents to cut manual entry errors, daily BCV exchange rate sync, integrated WhatsApp/Chatwoot messaging, transactional email & bounce tracking with AWS SES, and secure document storage in AWS S3 buckets.',
       },
       {
         es: 'Protección de datos sensibles de clientes y finanzas: acceso protegido por roles y permisos, bloqueo ante intentos sospechosos, control de sesiones y registro auditable de actividad para cumplimiento y trazabilidad interna.',
@@ -186,10 +186,10 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     architecture: {
-      es: 'Plataforma preparada para crecer en la nube: servidor de alto rendimiento en Python (FastAPI + PostgreSQL + Docker + AWS S3) conectado a una aplicación web moderna y fluida (Next.js 15, React, TypeScript y Material UI) diseñada para el uso intensivo de equipos operativos.',
-      en: 'Cloud-ready platform built to scale: high-performance Python backend (FastAPI + PostgreSQL + Docker + AWS S3) paired with a fast, responsive web application (Next.js 15, React, TypeScript, and Material UI) tailored for high-volume operational teams.',
+      es: 'Plataforma preparada para crecer en la nube: servidor de alto rendimiento en Python (FastAPI + PostgreSQL + Docker) desplegado en AWS Lightsail con almacenamiento en buckets AWS S3 y correos mediante AWS SES, conectado a una aplicación web moderna y fluida (Next.js 15, React, TypeScript y Material UI).',
+      en: 'Cloud-ready platform built to scale: high-performance Python backend (FastAPI + PostgreSQL + Docker) hosted on AWS Lightsail with AWS S3 buckets and AWS SES email delivery, paired with a fast, responsive web application (Next.js 15, React, TypeScript, and Material UI).',
     },
-    tags: ['FastAPI', 'Python', 'PostgreSQL', 'Next.js', 'TypeScript', 'MUI', 'Docker'],
+    tags: ['FastAPI', 'Python', 'PostgreSQL', 'Next.js', 'TypeScript', 'AWS S3', 'AWS Lightsail', 'AWS SES', 'Docker'],
     accentLabel: {
       es: 'PLATAFORMA CORE · INSURTECH',
       en: 'CORE PLATFORM · INSURTECH',

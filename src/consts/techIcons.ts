@@ -46,6 +46,16 @@ const CHATGPT_ICON_PATH =
 const ANTIGRAVITY_ICON_PATH =
   'M12 2L4.2 20.4c-.3.7.4 1.4 1.1 1l6.7-3.4 6.7 3.4c.7.4 1.4-.3 1.1-1L12 2zm0 5.4 3.8 9.2-3.8-1.9-3.8 1.9L12 7.4z';
 
+// Clean geometric marks for AWS cloud services (S3, Lightsail, SES)
+const AWS_S3_ICON_PATH =
+  'M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.2 6.8 3.4L12 11 5.2 7.6 12 4.2zM5 9.6l6 3v7.1l-6-3V9.6zm8 10.1v-7.1l6-3v7.1l-6 3z';
+
+const AWS_LIGHTSAIL_ICON_PATH =
+  'M12 2 5 14h6v8l8-12h-6V2z';
+
+const AWS_SES_ICON_PATH =
+  'M3 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H3zm0 2.3 9 5.7 9-5.7V17H3V7.3zm1.6-.3h14.8L12 11.7 4.6 7z';
+
 // Material Design Icons (Apache 2.0) path for a neutral C# badge
 const CSHARP_ICON_PATH =
   'M5,3A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3H5M11.63,7C13.5,7 14.83,8.06 15.1,9.65H13.6C13.35,8.84 12.67,8.5 11.66,8.5C10.5,8.5 9.75,9.3 9.75,10.75C9.75,12.2 10.5,13 11.66,13C12.67,13 13.35,12.66 13.6,11.85H15.1C14.83,13.45 13.5,14.5 11.63,14.5C9.47,14.5 8,13 8,10.75C8,8.5 9.47,7 11.63,7M16.83,7.16H18.08L17.64,9.13H18.84L19.28,7.16H20.53L20.09,9.13H21.25L21,10.28H19.8L19.38,12.13H20.58L20.33,13.28H19.13L18.69,15.25H17.44L17.88,13.28H16.68L16.24,15.25H14.99L15.43,13.28H14.2L14.5,12.13H15.73L16.15,10.28H14.95L15.2,9.13H16.43L16.83,7.16Z';
@@ -96,6 +106,9 @@ export const TECH_ICONS: Record<string, string> = {
   Nx: siSvg(siNx, 'Nx', '#FFFFFF'),
   Docker: siSvg(siDocker, 'Docker'),
   Cloudflare: siSvg(siCloudflare, 'Cloudflare'),
+  'AWS S3': brandSvg(AWS_S3_ICON_PATH, 'AWS S3', '#E05243', '#F87171'),
+  'AWS Lightsail': brandSvg(AWS_LIGHTSAIL_ICON_PATH, 'AWS Lightsail', '#D97706', '#FBBF24'),
+  'AWS SES': brandSvg(AWS_SES_ICON_PATH, 'AWS SES', '#C2410C', '#FB923C'),
   Stripe: siSvg(siStripe, 'Stripe'),
   'Sanity CMS': siSvg(siSanity, 'Sanity'),
 

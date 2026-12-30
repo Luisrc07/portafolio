@@ -33,106 +33,141 @@ import { TECH_ICONS } from '../consts/techIcons';
       </p>
     </div>
 
-    <!-- Bloque 1: Pilares de Metodología -->
-    <div class="mb-16">
+    <!-- Bloque 1: Pilares de Metodología (columnas editoriales abiertas, sin cajas) -->
+    <div class="mb-20">
       <p
         data-i18n="ai.pillarsLabel"
         class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/45 mb-6"
       >
         Metodología de trabajo
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 border-t border-ink-950/12 pt-8">
         {
           AI_PILLARS.map((pillar) => (
-            <article
-              data-reveal
-              class="rounded-2xl border border-ink-950/10 bg-white p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 hover:border-cobalt-500/40"
-            >
-              <div>
-                <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500">
-                  {pillar.index}
-                </span>
-                <h3
-                  data-es={pillar.title.es}
-                  data-en={pillar.title.en}
-                  class="mt-3 font-display text-xl font-semibold tracking-tight text-ink-950"
-                >
-                  {pillar.title.es}
-                </h3>
-                <p
-                  data-es={pillar.description.es}
-                  data-en={pillar.description.en}
-                  class="mt-3 text-sm leading-relaxed text-ink-950/65"
-                >
-                  {pillar.description.es}
-                </p>
-              </div>
+            <article data-reveal>
+              <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500">
+                {pillar.index}
+              </span>
+              <h3
+                data-es={pillar.title.es}
+                data-en={pillar.title.en}
+                class="mt-3 font-display text-xl font-semibold tracking-tight text-ink-950"
+              >
+                {pillar.title.es}
+              </h3>
+              <p
+                data-es={pillar.description.es}
+                data-en={pillar.description.en}
+                class="mt-3 text-sm leading-relaxed text-ink-950/65"
+              >
+                {pillar.description.es}
+              </p>
             </article>
           ))
         }
       </div>
     </div>
 
-    <!-- Bloque 2: Ecosistema de Herramientas IA -->
-    <div class="mb-16">
+    <!-- Bloque 2: Ecosistema de Herramientas IA (retícula editorial con líneas finas + SVGs animados) -->
+    <div class="mb-20">
       <p
         data-i18n="ai.toolsLabel"
         class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/45 mb-6"
       >
         Ecosistema de herramientas
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+      <div class="ai-tools-grid grid grid-cols-1 md:grid-cols-2 border-y border-ink-950/12">
         {
-          AI_TOOLS.map((tool) => (
+          AI_TOOLS.map((tool, idx) => (
             <article
               data-reveal
-              class="group rounded-2xl border border-ink-950/10 bg-white p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-cobalt-500/40 hover:shadow-[0_18px_40px_-24px_rgba(37,99,235,0.25)]"
+              class:list={[
+                'ai-tool-cell group relative py-8 px-2 sm:px-6 flex items-start gap-5 transition-colors duration-300 hover:bg-cobalt-500/[0.03]',
+                idx >= 1 && 'border-t border-ink-950/12',
+                idx === 1 && 'md:border-t-0',
+                idx % 2 === 1 && 'md:border-l md:border-ink-950/12',
+              ]}
             >
-              <div>
-                <div class="flex items-start justify-between gap-4">
-                  <div class="flex items-center gap-3">
-                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink-950/10 bg-paper-50 p-2">
-                      {TECH_ICONS[tool.iconKey] && (
-                        <span
-                          class="inline-flex h-5 w-5 items-center justify-center"
-                          set:html={TECH_ICONS[tool.iconKey]}
-                        />
-                      )}
-                    </span>
-                    <div>
-                      <h3 class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
-                        {tool.name}
-                      </h3>
-                      <p
-                        data-es={tool.category.es}
-                        data-en={tool.category.en}
-                        class="font-mono-tech text-[10px] uppercase tracking-wider text-ink-950/45"
-                      >
-                        {tool.category.es}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              <!-- Ícono SVG animado propio de cada herramienta -->
+              <span
+                class="ai-mark mt-0.5 inline-flex h-12 w-12 shrink-0 items-center justify-center"
+                aria-hidden="true"
+              >
+                {tool.iconKey === 'Claude Code' ? (
+                  <!-- Muñeco pixel-art de Claude Code saludando y parpadeando -->
+                  <svg
+                    viewBox="0 0 28 24"
+                    class="clawd-svg h-10 w-11 overflow-visible"
+                    shape-rendering="crispEdges"
+                  >
+                    <g class="clawd-body">
+                      <!-- Brazo izquierdo -->
+                      <rect x="3" y="8" width="3" height="5" fill="#D97757" />
+                      <!-- Brazo derecho que saluda -->
+                      <g class="clawd-wave-arm">
+                        <rect x="22" y="8" width="3" height="5" fill="#D97757" />
+                      </g>
+                      <!-- Cuerpo -->
+                      <rect x="6" y="4" width="16" height="12" fill="#D97757" />
+                      <!-- Ojos con parpadeo -->
+                      <g class="clawd-eyes">
+                        <rect x="10" y="7.5" width="2" height="3" fill="#080a0f" />
+                        <rect x="16" y="7.5" width="2" height="3" fill="#080a0f" />
+                      </g>
+                      <!-- Patas -->
+                      <rect x="7" y="16" width="2" height="4" fill="#D97757" />
+                      <rect x="10" y="16" width="2" height="4" fill="#D97757" />
+                      <rect x="16" y="16" width="2" height="4" fill="#D97757" />
+                      <rect x="19" y="16" width="2" height="4" fill="#D97757" />
+                    </g>
+                  </svg>
+                ) : tool.iconKey === 'Antigravity' ? (
+                  <span
+                    class="ai-anim-float inline-flex h-8 w-8 items-center justify-center"
+                    set:html={TECH_ICONS[tool.iconKey]}
+                  />
+                ) : tool.iconKey === 'ChatGPT' ? (
+                  <span
+                    class="ai-anim-spin inline-flex h-8 w-8 items-center justify-center"
+                    set:html={TECH_ICONS[tool.iconKey]}
+                  />
+                ) : (
+                  <span
+                    class="ai-anim-spark inline-flex h-8 w-8 items-center justify-center"
+                    set:html={TECH_ICONS[tool.iconKey]}
+                  />
+                )}
+              </span>
+
+              <div class="min-w-0">
+                <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-950 transition-colors duration-300 group-hover:text-cobalt-500">
+                  {tool.name}
+                </h3>
+                <p
+                  data-es={tool.category.es}
+                  data-en={tool.category.en}
+                  class="mt-0.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-ink-950/45"
+                >
+                  {tool.category.es}
+                </p>
 
                 <p
                   data-es={tool.role.es}
                   data-en={tool.role.en}
-                  class="mt-4 text-sm leading-relaxed text-ink-950/70"
+                  class="mt-3 text-sm leading-relaxed text-ink-950/70"
                 >
                   {tool.role.es}
                 </p>
-              </div>
 
-              <div class="flex flex-wrap gap-2 pt-3 border-t border-ink-950/8">
-                {tool.capabilities.map((cap) => (
-                  <span
-                    data-es={cap.es}
-                    data-en={cap.en}
-                    class="rounded-md bg-paper-100 px-2.5 py-1 font-mono-tech text-[10px] text-ink-950/75"
-                  >
-                    {cap.es}
-                  </span>
-                ))}
+                <p class="mt-4 font-mono-tech text-[11px] text-ink-950/50">
+                  {tool.capabilities.map((cap, cIdx) => (
+                    <>
+                      {cIdx > 0 && <span class="mx-2 text-cobalt-500/60" aria-hidden="true">·</span>}
+                      <span data-es={cap.es} data-en={cap.en}>{cap.es}</span>
+                    </>
+                  ))}
+                </p>
               </div>
             </article>
           ))
@@ -140,7 +175,7 @@ import { TECH_ICONS } from '../consts/techIcons';
       </div>
     </div>
 
-    <!-- Bloque 3: Certificaciones Verificadas (Anthropic Education / Skilljar) -->
+    <!-- Bloque 3: Certificaciones Verificadas (índice editorial puro) -->
     <div>
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div class="flex items-center gap-2.5">
@@ -162,12 +197,12 @@ import { TECH_ICONS } from '../consts/techIcons';
         </span>
       </div>
 
-      <div class="border-y border-ink-950/12 divide-y divide-ink-950/12 bg-white/70 rounded-2xl border-x px-4 sm:px-6">
+      <div class="border-y border-ink-950/12 divide-y divide-ink-950/12">
         {
           AI_CERTIFICATES.map((cert, idx) => (
             <article
               data-reveal
-              class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-5 group"
+              class="py-6 px-2 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-5 group transition-colors duration-300 hover:bg-cobalt-500/[0.03]"
             >
               <div class="flex items-baseline gap-4 sm:gap-6 min-w-0">
                 <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500 shrink-0">
@@ -178,7 +213,7 @@ import { TECH_ICONS } from '../consts/techIcons';
                     <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
                       {cert.title}
                     </h3>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-cobalt-500/10 border border-cobalt-500/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-cobalt-500">
+                    <span class="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-cobalt-500">
                       <span class="h-1.5 w-1.5 rounded-full bg-cobalt-500" aria-hidden="true" />
                       <span data-i18n="ai.verifiedBadge">Verificado</span>
                     </span>
@@ -209,7 +244,7 @@ import { TECH_ICONS } from '../consts/techIcons';
                   href={cert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-full border border-ink-950/15 bg-white px-4 py-2 text-xs font-medium text-ink-950 transition-all duration-300 hover:border-cobalt-500 hover:bg-cobalt-500 hover:text-white"
+                  class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-ink-950 border-b border-ink-950/30 pb-0.5 transition-colors hover:border-cobalt-500 hover:text-cobalt-500"
                 >
                   <span data-i18n="ai.verifyLink">Verificar credencial</span>
                   <span aria-hidden="true">↗</span>
@@ -222,3 +257,151 @@ import { TECH_ICONS } from '../consts/techIcons';
     </div>
   </div>
 </section>
+
+<style>
+  /* Muñeco pixel-art de Claude Code: respiración sutil, parpadeo y saludo */
+  .clawd-body {
+    animation: clawdIdle 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .clawd-eyes {
+    animation: clawdBlink 4.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+
+  .clawd-wave-arm {
+    transform-box: view-box;
+    transform-origin: 22px 9px;
+    animation: clawdWavePeriodic 5.5s ease-in-out infinite;
+  }
+
+  .ai-tool-cell:hover .clawd-wave-arm {
+    animation: clawdWaveActive 0.75s ease-in-out infinite;
+  }
+
+  /* Antigravity: levitación vertical suave */
+  .ai-anim-float {
+    animation: aiFloat 3.6s ease-in-out infinite;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ai-tool-cell:hover .ai-anim-float {
+    animation-duration: 1.8s;
+  }
+
+  /* ChatGPT: rotación lenta y fluida */
+  .ai-anim-spin {
+    animation: aiSpinSlow 24s linear infinite;
+  }
+
+  .ai-tool-cell:hover .ai-anim-spin {
+    animation-duration: 6s;
+  }
+
+  /* Gemini: destello/pulso sutil en la estrella */
+  .ai-anim-spark {
+    animation: aiSpark 3.8s ease-in-out infinite;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ai-tool-cell:hover .ai-anim-spark {
+    animation: aiSparkHover 1.2s ease-in-out infinite;
+  }
+
+  @keyframes clawdIdle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1.2px);
+    }
+  }
+
+  @keyframes clawdBlink {
+    0%, 92%, 100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  @keyframes clawdWavePeriodic {
+    0%, 72%, 100% {
+      transform: rotate(0deg);
+    }
+    78% {
+      transform: rotate(-125deg);
+    }
+    83% {
+      transform: rotate(-92deg);
+    }
+    88% {
+      transform: rotate(-125deg);
+    }
+    93% {
+      transform: rotate(-95deg);
+    }
+  }
+
+  @keyframes clawdWaveActive {
+    0%, 100% {
+      transform: rotate(-128deg);
+    }
+    50% {
+      transform: rotate(-88deg);
+    }
+  }
+
+  @keyframes aiFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes aiSpinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes aiSpark {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.08) rotate(10deg);
+    }
+  }
+
+  @keyframes aiSparkHover {
+    0%, 100% {
+      transform: scale(1.04) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.16) rotate(22deg);
+    }
+  }
+
+  /* Accesibilidad: respeta prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .clawd-body,
+    .clawd-eyes,
+    .clawd-wave-arm,
+    .ai-anim-float,
+    .ai-anim-spin,
+    .ai-anim-spark {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>
