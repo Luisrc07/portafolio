@@ -34,7 +34,6 @@ import {
   siExpo,
   siAnthropic,
   siClaude,
-  siClaudecode,
   siGooglegemini,
 } from 'simple-icons';
 
@@ -115,7 +114,7 @@ export const TECH_ICONS: Record<string, string> = {
   // IA & Herramientas Agénticas
   Anthropic: siSvg(siAnthropic, 'Anthropic', '#FFFFFF'),
   Claude: siSvg(siClaude, 'Claude', '#E08B6B'),
-  'Claude Code': siSvg(siClaudecode, 'Claude Code', '#E08B6B'),
+  'Claude Code': siSvg(siClaude, 'Claude Code', '#E08B6B'),
   Antigravity: brandSvg(ANTIGRAVITY_ICON_PATH, 'Antigravity', '#2563EB', '#60A5FA'),
   ChatGPT: brandSvg(CHATGPT_ICON_PATH, 'ChatGPT', '#10A37F', '#34D399'),
   Gemini: siSvg(siGooglegemini, 'Gemini', '#8AB4F8'),
