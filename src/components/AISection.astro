@@ -1,0 +1,224 @@
+---
+import { AI_PILLARS, AI_TOOLS, AI_CERTIFICATES } from '../data/ai';
+import { TECH_ICONS } from '../consts/techIcons';
+---
+
+<section
+  id="ia"
+  data-surface="light"
+  class="relative bg-paper-50 text-ink-950 bg-arch-grid-light border-t border-ink-950/10 py-24 md:py-32 px-6 md:px-10 overflow-hidden"
+>
+  <div class="mx-auto w-full max-w-6xl">
+    <!-- Cabecera editorial -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ink-950/10 pb-8 mb-14">
+      <div>
+        <p
+          data-i18n="ai.eyebrow"
+          class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cobalt-500 mb-3"
+        >
+          04 / Ingeniería con IA
+        </p>
+        <h2
+          data-i18n="ai.title"
+          class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-ink-950"
+        >
+          IA & Flujos Agénticos
+        </h2>
+      </div>
+      <p
+        data-i18n="ai.subtitle"
+        class="max-w-md text-sm md:text-base text-ink-950/60 leading-relaxed"
+      >
+        Uso estratégico de agentes, skills reutilizables e ingeniería de contexto para diseñar, construir y validar software en producción con mayor velocidad y criterio técnico.
+      </p>
+    </div>
+
+    <!-- Bloque 1: Pilares de Metodología -->
+    <div class="mb-16">
+      <p
+        data-i18n="ai.pillarsLabel"
+        class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/45 mb-6"
+      >
+        Metodología de trabajo
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {
+          AI_PILLARS.map((pillar) => (
+            <article
+              data-reveal
+              class="rounded-2xl border border-ink-950/10 bg-white p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300 hover:border-cobalt-500/40"
+            >
+              <div>
+                <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500">
+                  {pillar.index}
+                </span>
+                <h3
+                  data-es={pillar.title.es}
+                  data-en={pillar.title.en}
+                  class="mt-3 font-display text-xl font-semibold tracking-tight text-ink-950"
+                >
+                  {pillar.title.es}
+                </h3>
+                <p
+                  data-es={pillar.description.es}
+                  data-en={pillar.description.en}
+                  class="mt-3 text-sm leading-relaxed text-ink-950/65"
+                >
+                  {pillar.description.es}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bloque 2: Ecosistema de Herramientas IA -->
+    <div class="mb-16">
+      <p
+        data-i18n="ai.toolsLabel"
+        class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/45 mb-6"
+      >
+        Ecosistema de herramientas
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {
+          AI_TOOLS.map((tool) => (
+            <article
+              data-reveal
+              class="group rounded-2xl border border-ink-950/10 bg-white p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-cobalt-500/40 hover:shadow-[0_18px_40px_-24px_rgba(37,99,235,0.25)]"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink-950/10 bg-paper-50 p-2">
+                      {TECH_ICONS[tool.iconKey] && (
+                        <span
+                          class="inline-flex h-5 w-5 items-center justify-center"
+                          set:html={TECH_ICONS[tool.iconKey]}
+                        />
+                      )}
+                    </span>
+                    <div>
+                      <h3 class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
+                        {tool.name}
+                      </h3>
+                      <p
+                        data-es={tool.category.es}
+                        data-en={tool.category.en}
+                        class="font-mono-tech text-[10px] uppercase tracking-wider text-ink-950/45"
+                      >
+                        {tool.category.es}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <p
+                  data-es={tool.role.es}
+                  data-en={tool.role.en}
+                  class="mt-4 text-sm leading-relaxed text-ink-950/70"
+                >
+                  {tool.role.es}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-3 border-t border-ink-950/8">
+                {tool.capabilities.map((cap) => (
+                  <span
+                    data-es={cap.es}
+                    data-en={cap.en}
+                    class="rounded-md bg-paper-100 px-2.5 py-1 font-mono-tech text-[10px] text-ink-950/75"
+                  >
+                    {cap.es}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bloque 3: Certificaciones Verificadas (Anthropic Education / Skilljar) -->
+    <div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2.5">
+          {TECH_ICONS['Anthropic'] && (
+            <span
+              class="inline-flex h-4 w-4 shrink-0 items-center justify-center"
+              set:html={TECH_ICONS['Anthropic']}
+            />
+          )}
+          <p
+            data-i18n="ai.certsLabel"
+            class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/55"
+          >
+            Certificaciones verificadas · Anthropic Education
+          </p>
+        </div>
+        <span class="font-mono-tech text-[11px] text-ink-950/40">
+          Skilljar · 03
+        </span>
+      </div>
+
+      <div class="border-y border-ink-950/12 divide-y divide-ink-950/12 bg-white/70 rounded-2xl border-x px-4 sm:px-6">
+        {
+          AI_CERTIFICATES.map((cert, idx) => (
+            <article
+              data-reveal
+              class="py-6 flex flex-col md:flex-row md:items-center justify-between gap-5 group"
+            >
+              <div class="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                <span class="font-mono-tech text-xs font-medium tracking-wider text-cobalt-500 shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
+                      {cert.title}
+                    </h3>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-cobalt-500/10 border border-cobalt-500/20 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-cobalt-500">
+                      <span class="h-1.5 w-1.5 rounded-full bg-cobalt-500" aria-hidden="true" />
+                      <span data-i18n="ai.verifiedBadge">Verificado</span>
+                    </span>
+                  </div>
+
+                  <p
+                    data-es={cert.focus.es}
+                    data-en={cert.focus.en}
+                    class="mt-1.5 text-sm leading-relaxed text-ink-950/65 max-w-2xl"
+                  >
+                    {cert.focus.es}
+                  </p>
+
+                  <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono-tech text-[11px] text-ink-950/45">
+                    <span>{cert.issuer}</span>
+                    <span aria-hidden="true">·</span>
+                    <span data-es={cert.date.es} data-en={cert.date.en}>
+                      {cert.date.es}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>ID: {cert.id}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pl-8 md:pl-0 shrink-0">
+                <a
+                  href={cert.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-ink-950/15 bg-white px-4 py-2 text-xs font-medium text-ink-950 transition-all duration-300 hover:border-cobalt-500 hover:bg-cobalt-500 hover:text-white"
+                >
+                  <span data-i18n="ai.verifyLink">Verificar credencial</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

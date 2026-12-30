@@ -1,0 +1,56 @@
+---
+// Botón flotante Liquid Glass para alternar idioma (ES / EN)
+---
+
+<div
+  id="lang-switcher"
+  data-nav-surface="dark"
+  role="group"
+  aria-label="Cambiar idioma del portafolio"
+  data-i18n-aria="langSwitcher.ariaLabel"
+  class="glass-nav group/lang fixed bottom-5 right-5 z-50 inline-flex items-center gap-1 rounded-full p-1 text-[11px] font-mono-tech font-medium text-white/70 data-[nav-surface=light]:text-ink-950/65"
+>
+  <span
+    class="pl-2 pr-0.5 text-white/50 group-data-[nav-surface=light]/lang:text-ink-950/45"
+    aria-hidden="true"
+  >
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" stroke-linecap="round" />
+    </svg>
+  </span>
+
+  <button
+    type="button"
+    data-lang-option="es"
+    aria-pressed="true"
+    aria-label="Cambiar a Español"
+    data-i18n-aria="langSwitcher.esLabel"
+    class="lang-btn is-active rounded-full px-2.5 py-1 tracking-wider transition-all duration-300 cursor-pointer hover:text-white group-data-[nav-surface=light]/lang:hover:text-ink-950"
+  >
+    ES
+  </button>
+
+  <button
+    type="button"
+    data-lang-option="en"
+    aria-pressed="false"
+    aria-label="Switch to English"
+    data-i18n-aria="langSwitcher.enLabel"
+    class="lang-btn rounded-full px-2.5 py-1 tracking-wider transition-all duration-300 cursor-pointer hover:text-white group-data-[nav-surface=light]/lang:hover:text-ink-950"
+  >
+    EN
+  </button>
+</div>
+
+<style>
+  .lang-btn.is-active {
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.55);
+  }
+
+  .lang-btn.is-active:hover {
+    color: #ffffff;
+  }
+</style>

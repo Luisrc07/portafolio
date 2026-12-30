@@ -23,9 +23,9 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt-400"></span>
         </span>
-        <span>Disponible para proyectos · Lara, VE</span>
+        <span data-i18n="hero.availability">Disponible para proyectos · Lara, VE</span>
       </div>
-      <span class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/40">
+      <span data-i18n="hero.roleYear" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/40">
         Full Stack Developer · 2026
       </span>
     </div>
@@ -39,15 +39,15 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
             <span class="hero-reveal-line block">Luis Rodríguez</span>
           </span>
           <span class="reveal-mask mt-2">
-            <span class="hero-reveal-line block text-white/45 font-normal">
+            <span data-i18n-html="hero.taglineHtml" class="hero-reveal-line block text-white/45 font-normal">
               Software claro,
               <span class="text-cobalt-300 font-medium">rápido</span> y real.
             </span>
           </span>
         </h1>
 
-        <p class="hero-fade mt-8 max-w-xl text-base md:text-lg leading-relaxed text-white/65">
-          TSU en Informática especializado en desarrollo <strong class="text-white font-medium">Frontend</strong> e integración <strong class="text-white font-medium">Full Stack</strong>. Diseño sistemas empresariales y aplicaciones web con Next.js, Astro, Django y Laravel.
+        <p data-i18n-html="hero.bioHtml" class="hero-fade mt-8 max-w-xl text-base md:text-lg leading-relaxed text-white/65">
+          TSU en Informática especializado en desarrollo <strong class="text-white font-medium">Frontend</strong> e integración <strong class="text-white font-medium">Full Stack</strong>. Diseño sistemas empresariales y aplicaciones web con Next.js, Astro, Django y Laravel, acelerando la entrega con <strong class="text-cobalt-300 font-medium">flujos agénticos de IA</strong>.
         </p>
 
         <!-- Acciones principales -->
@@ -56,7 +56,7 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
             href="#proyectos"
             class="group inline-flex items-center gap-2.5 rounded-full bg-cobalt-500 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-cobalt-400"
           >
-            <span>Explorar proyectos</span>
+            <span data-i18n="hero.exploreProjects">Explorar proyectos</span>
             <svg
               class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
               viewBox="0 0 16 16"
@@ -74,7 +74,7 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
             rel="noopener noreferrer"
             class="glass-pill-dark inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white/85 transition-all duration-300 hover:bg-white/10 hover:text-white"
           >
-            <span>Ver CV</span>
+            <span data-i18n="hero.viewCv">Ver CV</span>
             <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
               <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -105,6 +105,7 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
             <Image
               src={Perfil}
               alt="Luis Rodríguez — Desarrollador Full Stack"
+              data-i18n-alt="hero.portraitAlt"
               quality={95}
               class="hero-portrait-img h-full w-full object-cover object-center scale-105"
               loading="eager"
@@ -118,7 +119,7 @@ import Perfil from '../assets/perfil/Luis_rodriguez.jpg';
 
   <!-- Indicador de scroll inferior -->
   <div class="relative z-10 mx-auto w-full max-w-6xl pt-10 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/35">
-    <span>Desliza para explorar</span>
+    <span data-i18n="hero.scrollHint">Desliza para explorar</span>
     <span class="hidden sm:inline">Scroll ↓</span>
   </div>
 </section>

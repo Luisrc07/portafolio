@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 
 interface Props {
   title: string;
@@ -22,6 +23,17 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
+    <!-- Inicialización temprana de idioma para evitar parpadeo -->
+    <script is:inline>
+      try {
+        var savedLang = localStorage.getItem('portfolio-lang');
+        if (savedLang === 'en' || savedLang === 'es') {
+          document.documentElement.lang = savedLang;
+          document.documentElement.dataset.lang = savedLang;
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Tipografías editoriales y técnicas -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,5 +44,6 @@ const {
   </head>
   <body class="bg-ink-950 text-paper-50 antialiased">
     <slot />
+    <LanguageSwitcher />
   </body>
 </html>

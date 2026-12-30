@@ -1,22 +1,24 @@
+import type { LocalizedText } from '../i18n/translations';
+
 export interface ExperienceLink {
   url: string;
   type: 'github' | 'web' | 'video';
-  label: string;
+  label: LocalizedText;
 }
 
 export interface ExperienceAchievement {
-  title: string;
-  detail: string;
+  title: LocalizedText;
+  detail: LocalizedText;
 }
 
 export interface ExperienceItem {
-  date: string;
-  role: string;
+  date: LocalizedText;
+  role: LocalizedText;
   company: string;
   location: string;
-  type: string;
-  summary: string;
-  impact: string;
+  type: LocalizedText;
+  summary: LocalizedText;
+  impact: LocalizedText;
   achievements: ExperienceAchievement[];
   links?: ExperienceLink[];
   technologies: string[];
@@ -24,122 +26,238 @@ export interface ExperienceItem {
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    date: 'Feb 2026 — Actualidad',
-    role: 'Full Stack Developer',
+    date: {
+      es: 'Feb 2026 — Actualidad',
+      en: 'Feb 2026 — Present',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
     company: 'Willian Meza & Asociados',
     location: 'Lara, Venezuela',
-    type: 'Corporativo · Producción',
-    summary:
-      'Desarrollo de las plataformas digitales clave de una firma de corretaje de seguros: por un lado, Data Seguro (sistema core que digitaliza y automatiza la operación aseguradora diaria) y, por otro, WM Suite (monorepo corporativo que unifica la presencia web, el sistema de diseño propio, el CMS y las herramientas internas en la nube).',
-    impact:
-      'Eliminación de procesos manuales dispersos, estandarización visual en todos los productos de la marca y despliegues seguros y automatizados en producción.',
+    type: {
+      es: 'Corporativo · Producción',
+      en: 'Corporate · Production',
+    },
+    summary: {
+      es: 'Desarrollo de las plataformas digitales principales de una firma de corretaje de seguros: Data Seguro (sistema central que digitaliza y automatiza la gestión diaria de pólizas, clientes y siniestros) y WM Suite (ecosistema corporativo que unifica la web pública, el diseño de marca, el gestor de contenidos y las herramientas internas en la nube).',
+      en: 'Development of the core digital platforms for an insurance brokerage firm: Data Seguro (the central system digitizing and automating daily policy, client, and claims management) and WM Suite (the corporate ecosystem unifying the public website, brand design, content manager, and internal cloud tools).',
+    },
+    impact: {
+      es: 'Reemplazo de procesos manuales dispersos por flujos digitales auditables, reducción de tiempos de cotización y carga documental mediante IA, identidad visual unificada en todos los productos y publicaciones seguras en producción.',
+      en: 'Replaced fragmented manual processes with auditable digital workflows, reduced quoting and document-entry time using AI, unified visual brand standards across all products, and delivered secure production releases.',
+    },
     achievements: [
       {
-        title: 'Data Seguro — Plataforma Core InsurTech (Polirepo)',
-        detail:
-          'Diseñé y desarrollé módulos sobre FastAPI + PostgreSQL (ds-api) y Next.js 15 + TypeScript + MUI (ds-web-app) para centralizar el ciclo completo del corretaje: cartera de clientes con carga masiva en Excel, pólizas, recibos, siniestros, comisiones, cotizaciones de vehículos/salud, seguimientos y portal de clientes.',
+        title: {
+          es: 'Data Seguro — Centralización de toda la operación aseguradora',
+          en: 'Data Seguro — Centralizing Full Insurance Operations',
+        },
+        detail: {
+          es: 'Diseñé y construí módulos completos (FastAPI + PostgreSQL y Next.js 15 + TypeScript) que permiten al equipo gestionar en un solo lugar la cartera de clientes (con carga masiva desde Excel), pólizas, recibos, siniestros, comisiones, cotizaciones de vehículos/salud, seguimientos comerciales y el portal de consulta para clientes.',
+          en: 'Designed and built end-to-end modules (FastAPI + PostgreSQL and Next.js 15 + TypeScript) enabling the team to manage client portfolios (with Excel bulk imports), policies, receipts, claims, commissions, auto/health quotes, sales follow-ups, and a client self-service portal in one place.',
+        },
       },
       {
-        title: 'Automatización, IA e Integraciones Empresariales',
-        detail:
-          'Integré extracción inteligente de datos en documentos de aseguradoras mediante IA, actualización de tasa BCV, mensajería omnicanal con Chatwoot / WhatsApp, seguimiento de correos/rebotes y gestión documental segura en AWS S3 con presigned URLs.',
+        title: {
+          es: 'Automatización con Inteligencia Artificial y comunicación omnicanal',
+          en: 'AI Automation & Omnichannel Client Communication',
+        },
+        detail: {
+          es: 'Integré lectura automática de documentos de aseguradoras mediante IA para evitar transcripciones manuales, sincronización automática de la tasa BCV, atención al cliente conectada a WhatsApp (Chatwoot), seguimiento de correos rebotados para no perder renovaciones y almacenamiento seguro de documentos en AWS S3.',
+          en: 'Integrated AI-powered reading of insurer documents to eliminate manual data entry, automatic BCV exchange rate sync, WhatsApp customer support via Chatwoot, email bounce tracking to prevent missed renewals, and secure cloud document storage on AWS S3.',
+        },
       },
       {
-        title: 'WM Suite — Monorepo Nx y Sistema de Diseño Nexo',
-        detail:
-          'Participé en la arquitectura del monorepo (Nx + pnpm) creando paquetes compartidos y el sistema de diseño propio Nexo documentado en Storybook, asegurando consistencia visual y reutilización real entre el sitio web institucional (willianmeza.com en Astro), el portal de publicidad y la wiki interna.',
+        title: {
+          es: 'WM Suite — Unificación de productos y Sistema de Diseño Nexo',
+          en: 'WM Suite — Product Unification & Nexo Design System',
+        },
+        detail: {
+          es: 'Participé en la consolidación de todas las webs de la empresa en un entorno compartido (Nx) y en la creación de Nexo, un catálogo propio de componentes visuales documentado en Storybook que redujo la duplicación de trabajo y aseguró una imagen de marca coherente en willianmeza.com, el portal de publicidad y la wiki interna.',
+          en: 'Helped consolidate all company web apps into a shared workspace (Nx) and build Nexo, a custom visual component library documented in Storybook that eliminated duplicated work and ensured brand consistency across willianmeza.com, the advertising portal, and the internal wiki.',
+        },
       },
       {
-        title: 'CMS Corporativo e Infraestructura Edge (Cloudflare)',
-        detail:
-          'Implementé el CMS con Payload CMS 3 + Next.js 16 + PostgreSQL para administrar publicidad divulgada, generar actas e informes oficiales en PDF y sincronizar con Meta, además de herramientas serverless en Cloudflare Workers + R2 protegidas con Cloudflare Zero Trust Access y CI/CD en GitHub Actions.',
+        title: {
+          es: 'Autonomía editorial, reportes en PDF y seguridad corporativa en la nube',
+          en: 'Editorial Autonomy, PDF Reports & Cloud Corporate Security',
+        },
+        detail: {
+          es: 'Implementé el gestor de contenidos corporativo (Payload CMS + PostgreSQL) para que el equipo administre piezas de publicidad regulada, genere actas e informes oficiales en PDF sin ayuda técnica y sincronice con Meta; además de herramientas internas en Cloudflare protegidas con acceso restringido (Zero Trust) y despliegues automáticos.',
+          en: 'Implemented the corporate CMS (Payload CMS + PostgreSQL) so staff can manage regulated advertising assets, generate official PDF minutes/reports without developer help, and sync with Meta—plus internal Cloudflare tools protected by Zero Trust access and automated deployments.',
+        },
       },
       {
-        title: 'Calidad, Seguridad y Observabilidad',
-        detail:
-          'Aplicación de autenticación JWT + NextAuth, protección CSRF, RBAC, analítica de producto con PostHog y cobertura de pruebas automatizadas con Vitest y Playwright E2E.',
+        title: {
+          es: 'Calidad, protección de datos y confiabilidad en producción',
+          en: 'Quality, Data Protection & Production Reliability',
+        },
+        detail: {
+          es: 'Implementación de controles de seguridad y permisos por rol para resguardar información financiera y personal, medición real de uso con PostHog y pruebas automatizadas (Vitest y Playwright) para prevenir fallos antes de cada actualización.',
+          en: 'Implemented role-based security controls to safeguard financial and personal data, real-world usage tracking with PostHog, and automated test suites (Vitest and Playwright) to prevent regressions before every release.',
+        },
       },
     ],
     links: [
-      { url: 'https://willianmeza.com', type: 'web', label: 'Sitio Web' },
+      {
+        url: 'https://willianmeza.com',
+        type: 'web',
+        label: { es: 'Sitio Web', en: 'Website' },
+      },
     ],
     technologies: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Astro', 'Payload CMS', 'Nx', 'Cloudflare', 'Docker'],
   },
   {
-    date: 'Oct 2026 — Actualidad',
-    role: 'Full Stack & Mobile Developer',
+    date: {
+      es: 'Oct 2026 — Actualidad',
+      en: 'Oct 2026 — Present',
+    },
+    role: {
+      es: 'Full Stack & Mobile Developer',
+      en: 'Full Stack & Mobile Developer',
+    },
     company: 'Cámara de Comercio del Estado Lara',
     location: 'Lara, Venezuela',
-    type: 'Corporativo · Monorepo Web & Mobile',
-    summary:
-      'Desarrollo integral (Backend, Web y App Móvil) del ecosistema digital institucional que conecta a la Cámara de Comercio con sus empresas afiliadas y trabajadores: un monorepo que centraliza trámites, directorio comercial, beneficios de afiliación, eventos y atención al afiliado (SAC).',
-    impact:
-      'Digitalización de la comunicación y trámites de los afiliados desde el teléfono móvil, con notificaciones en tiempo real y control administrativo centralizado.',
+    type: {
+      es: 'Corporativo · Plataforma Web & App Móvil',
+      en: 'Corporate · Web Platform & Mobile App',
+    },
+    summary: {
+      es: 'Desarrollo integral (servidor, panel administrativo web y aplicación móvil) del ecosistema digital que conecta a la Cámara de Comercio con sus empresas afiliadas y trabajadores: un canal directo para gestionar trámites, consultar el directorio comercial, aprovechar beneficios de afiliación, inscribirse en eventos y recibir atención al afiliado.',
+      en: 'End-to-end development (backend, admin web panel, and mobile app) of the digital ecosystem connecting the Chamber of Commerce with member businesses and employees: a direct channel to submit requests, browse the business directory, access membership benefits, register for events, and receive member support.',
+    },
+    impact: {
+      es: 'Afiliados atendidos directamente desde el teléfono sin trámites presenciales innecesarios, alertas instantáneas ante cada respuesta o cambio de estatus y mayor control operativo para el equipo administrativo.',
+      en: 'Members served directly from their phones without unnecessary in-person visits, instant alerts on every response or status update, and streamlined operational control for administrative staff.',
+    },
     achievements: [
       {
-        title: 'App Móvil del Afiliado (React Native / Expo)',
-        detail:
-          'Desarrollé módulos clave en la aplicación móvil con Expo y NativeWind: envío y seguimiento de solicitudes, inscripción directa a eventos desde Novedades, editor y subida de fotos de perfil del afiliado y flujo completo de recuperación de contraseña dentro de la app.',
+        title: {
+          es: 'Aplicación Móvil del Afiliado (Android / iOS con React Native y Expo)',
+          en: 'Member Mobile App (Android / iOS with React Native & Expo)',
+        },
+        detail: {
+          es: 'Desarrollé funciones clave para el día a día del afiliado: envío y seguimiento de solicitudes desde el móvil, inscripción directa a eventos desde la sección de Novedades, edición y carga de foto de perfil y recuperación segura de contraseña sin salir de la app.',
+          en: 'Built essential day-to-day member features: submitting and tracking requests from mobile, one-tap event registration from the News feed, profile photo editing/uploading, and secure in-app password recovery.',
+        },
       },
       {
-        title: 'Sistema de Notificaciones Push de Extremo a Extremo',
-        detail:
-          'Implementé la arquitectura de notificaciones push conectando la API en NestJS con Firebase y Expo para alertar al instante sobre respuestas a solicitudes y cambios de estado de afiliación (suspensión/reactivación), gestionando el registro y baja segura de tokens al cerrar sesión.',
+        title: {
+          es: 'Notificaciones Push en tiempo real de extremo a extremo',
+          en: 'End-to-End Real-Time Push Notifications',
+        },
+        detail: {
+          es: 'Construí el sistema completo de alertas móviles (conectando NestJS con Firebase y Expo) para notificar al instante cuando una solicitud es respondida o cambia el estado de afiliación (suspensión o reactivación), asegurando la baja limpia de dispositivos al cerrar sesión para proteger la privacidad.',
+          en: 'Built the full mobile alert pipeline (connecting NestJS with Firebase and Expo) to notify members instantly when a request is answered or membership status changes (suspension or reactivation), cleanly unregistering devices on logout to protect privacy.',
+        },
       },
       {
-        title: 'API REST (NestJS + Prisma) y Panel Administrativo (Next.js)',
-        detail:
-          'Construí endpoints y vistas para el directorio de comercios, gestión de beneficios de afiliación, bandeja administrativa con permisos granulares por categoría y verificación pública de afiliados.',
+        title: {
+          es: 'Panel Administrativo Web y Verificación Pública de Afiliados',
+          en: 'Admin Web Panel & Public Member Verification',
+        },
+        detail: {
+          es: 'Desarrollé los servicios (NestJS + Prisma) y pantallas administrativas (Next.js) para gestionar el directorio de comercios, administrar beneficios exclusivos de afiliación, organizar la bandeja de atención con permisos por categoría y ofrecer verificación pública de empresas afiliadas.',
+          en: 'Built the backend services (NestJS + Prisma) and admin dashboards (Next.js) to manage the commercial directory, administer member benefits, route support tickets with category-level permissions, and provide public verification of affiliated businesses.',
+        },
       },
       {
-        title: 'Compilación Móvil y Estabilidad Continua',
-        detail:
-          'Configuré builds de Android en EAS, integración de credenciales de Firebase en entornos Expo y estabilización de suites de pruebas automatizadas con Vitest.',
+        title: {
+          es: 'Empaquetado móvil y estabilidad continua del sistema',
+          en: 'Mobile Release Pipeline & Continuous System Stability',
+        },
+        detail: {
+          es: 'Configuré la generación de versiones Android en la nube (EAS), la integración segura de credenciales de Firebase y la estabilización de pruebas automatizadas (Vitest) para publicar actualizaciones con confianza.',
+          en: 'Configured cloud Android builds (EAS), secure Firebase credential integration, and stabilized automated test suites (Vitest) to ship updates reliably.',
+        },
       },
     ],
     technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Tailwind'],
   },
   {
-    date: '2025',
-    role: 'Full Stack Developer',
+    date: {
+      es: '2025',
+      en: '2025',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
     company: 'Centro Cooperativo de Salud Cecosesola',
     location: 'Lara, Venezuela',
-    type: 'Corporativo · Pasantías / Producción',
-    summary:
-      'Diseño e implementación de Stocky, un sistema corporativo de inventario multi-depósito creado para resolver el descontrol logístico y la valoración multimoneda entre distintos departamentos de salud, complementado con participación en la creación de la página web institucional.',
-    impact:
-      'Control en tiempo real del stock entre almacenes, reducción de errores operativos en transferencias y trazabilidad financiera auditable en Bolívares y Dólares.',
+    type: {
+      es: 'Corporativo · Pasantías / Producción',
+      en: 'Corporate · Internship / Production',
+    },
+    summary: {
+      es: 'Diseño y desarrollo completo de Stocky, un sistema corporativo de inventario multi-almacén creado para eliminar el descontrol logístico y automatizar el costeo en dos monedas entre distintos departamentos de salud, complementado con participación en la creación de la página web institucional.',
+      en: 'End-to-end design and development of Stocky, a corporate multi-warehouse inventory system created to eliminate logistics blind spots and automate dual-currency costing across health departments, complemented by work on the institutional website.',
+    },
+    impact: {
+      es: 'Visibilidad real del stock en todos los almacenes al instante, drástica reducción de errores en transferencias internas y trazabilidad financiera auditable en Bolívares y Dólares.',
+      en: 'Instant visibility of real stock across all warehouses, major reduction in internal transfer errors, and auditable financial traceability in Bolívares and USD.',
+    },
     achievements: [
       {
-        title: 'Stocky — Inventario Multi-Depósito (Arquitectura Polirepo)',
-        detail:
-          'Desarrollé de principio a fin la API REST en Django REST Framework + PostgreSQL y el frontend en Next.js + TypeScript + shadcn/ui para sincronizar existencias por paquetes y unidades físicas entre múltiples depósitos y departamentos.',
+        title: {
+          es: 'Stocky — Control de Inventario Multi-Almacén de principio a fin',
+          en: 'Stocky — End-to-End Multi-Warehouse Inventory Control',
+        },
+        detail: {
+          es: 'Construí desde cero el sistema completo (API en Django + PostgreSQL e interfaz web en Next.js + TypeScript) para controlar existencias exactas por cajas/empaques y unidades físicas entre múltiples depósitos y departamentos de salud.',
+          en: 'Built the complete system from scratch (Django + PostgreSQL API and Next.js + TypeScript web interface) to track exact stock by packages and physical units across multiple warehouses and health departments.',
+        },
       },
       {
-        title: 'Integridad Operativa y Costeo Multimoneda (Tasa BCV)',
-        detail:
-          'Implementé transacciones atómicas para Entradas, Salidas y Transferencias con reversiones auditables (sin perder historial), sincronización de tasa BCV, cálculo automático de costos en Bs/USD, valoración LIFO y alertas de stock mínimo.',
+        title: {
+          es: 'Cero pérdida de historial y costeo automático en Bs/USD (Tasa BCV)',
+          en: 'Zero Lost History & Automatic Bs/USD Costing (BCV Rate)',
+        },
+        detail: {
+          es: 'Implementé registros de Entradas, Salidas y Transferencias con posibilidad de reversión auditable (corrigiendo errores sin borrar el historial contable), sincronización automática de la tasa BCV, cálculo instantáneo de costos en Bolívares/Dólares, valoración LIFO y alertas preventivas de stock mínimo.',
+          en: 'Implemented Inbound, Outbound, and Transfer entries with auditable reversals (fixing mistakes without erasing accounting history), automatic BCV exchange rate sync, instant Bs/USD cost calculation, LIFO valuation, and proactive low-stock alerts.',
+        },
       },
       {
-        title: 'Seguridad RBAC, Carga Masiva y Página Web Institucional',
-        detail:
-          'Construí autenticación JWT con roles dinámicos y aislamiento por departamentos permitidos, importación masiva (Bulk Import) de productos y movimientos, exportación a Excel, y participé en la construcción de la página web institucional con Angular y Tailwind CSS.',
+        title: {
+          es: 'Seguridad por departamentos, carga masiva desde Excel y web institucional',
+          en: 'Department Security, Excel Bulk Import & Institutional Website',
+        },
+        detail: {
+          es: 'Implementé permisos personalizados para que cada departamento solo opere su propio inventario, carga masiva de productos y movimientos desde Excel para acelerar la operación, exportación de reportes gerenciales y apoyo en la página web institucional (Angular + Tailwind CSS).',
+          en: 'Implemented custom permissions isolating each department to its own inventory, Excel bulk imports for products and movements to speed up operations, management report exports, and contributions to the institutional website (Angular + Tailwind CSS).',
+        },
       },
     ],
     links: [
-      { url: 'https://demo-stocky.vercel.app/dashboard', type: 'web', label: 'Ver Demo Stocky' },
+      {
+        url: 'https://demo-stocky.vercel.app/dashboard',
+        type: 'web',
+        label: { es: 'Ver Demo Stocky', en: 'View Stocky Demo' },
+      },
     ],
     technologies: ['Django', 'Python', 'PostgreSQL', 'Next.js', 'TypeScript', 'Angular', 'Tailwind'],
   },
 ];
 
-export const STACK_GROUPS = [
+export interface StackGroup {
+  label: LocalizedText;
+  items: string[];
+}
+
+export const STACK_GROUPS: StackGroup[] = [
   {
-    label: 'Frontend & UI',
+    label: { es: 'Frontend & UI', en: 'Frontend & UI' },
     items: ['Next.js', 'React', 'TypeScript', 'Astro', 'Tailwind', 'Angular', 'Vue.js', 'JavaScript'],
   },
   {
-    label: 'Backend, Datos & Cloud',
+    label: { es: 'Backend, Datos & Cloud', en: 'Backend, Data & Cloud' },
     items: ['FastAPI', 'Django', 'Python', 'Laravel', 'PostgreSQL', 'MySQL', 'Docker', 'Cloudflare'],
+  },
+  {
+    label: { es: 'IA & Herramientas Agénticas', en: 'AI & Agentic Tools' },
+    items: ['Claude Code', 'Claude', 'Antigravity', 'ChatGPT', 'Gemini'],
   },
 ];

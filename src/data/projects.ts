@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { LocalizedText } from '../i18n/translations';
 import advproImg from '../assets/proyects/advpro.png';
 import stockyTransferenciaImg from '../assets/proyects/stocky/stocky-transferencia.png';
 import stockyEntradaImg from '../assets/proyects/stocky/stocky-entrada.png';
@@ -8,34 +9,34 @@ import stockyMovimientosImg from '../assets/proyects/stocky/stocky-movimientos.p
 export type ProjectCategory = 'corporativo' | 'universidad';
 
 export interface ProjectLink {
-  label: string;
+  label: LocalizedText;
   url: string;
   type: 'github' | 'web' | 'video';
 }
 
 export interface ProjectScreenshot {
   image: ImageMetadata;
-  caption: string;
+  caption: LocalizedText;
 }
 
 export interface ProjectItem {
   id: string;
   index: string;
   title: string;
-  subtitle: string;
+  subtitle: LocalizedText;
   category: ProjectCategory;
   year: string;
-  organization: string;
-  role: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  highlights: string[];
-  architecture: string;
+  organization: LocalizedText;
+  role: LocalizedText;
+  summary: LocalizedText;
+  problem: LocalizedText;
+  solution: LocalizedText;
+  highlights: LocalizedText[];
+  architecture: LocalizedText;
   tags: string[];
   image?: ImageMetadata;
   gallery?: ProjectScreenshot[];
-  accentLabel: string;
+  accentLabel: LocalizedText;
   links?: ProjectLink[];
 }
 
@@ -44,157 +45,335 @@ export const PROJECTS: ProjectItem[] = [
     id: 'cecosesola-inventario',
     index: '01',
     title: 'Stocky',
-    subtitle: 'Sistema de inventario multi-depósito, multimoneda y trazabilidad auditable',
+    subtitle: {
+      es: 'Sistema corporativo de inventario multi-almacén con control financiero en Bs/USD y auditoría completa',
+      en: 'Corporate multi-warehouse inventory system with Bs/USD financial control and full auditability',
+    },
     category: 'corporativo',
     year: '2025',
-    organization: 'Centro Cooperativo de Salud Cecosesola',
-    role: 'Full Stack Developer',
-    summary:
-      'Plataforma polirepo de gestión logística multi-depósito que sincroniza stock por departamentos en tiempo real, con movimientos atómicos reversibles, costeo multimoneda (Bs/USD — tasa BCV) y control de acceso granular.',
-    problem:
-      'La operación entre múltiples depósitos y departamentos de salud dependía de controles dispersos, lo que dificultaba conocer el stock real por sede, rastrear transferencias internas, valorar el inventario en un entorno multimoneda (Bs/USD) y auditar correcciones sin perder historial.',
-    solution:
-      'Centralicé todo el ciclo logístico en una plataforma web moderna que valida existencias en tiempo real antes de cada despacho, registra costos automáticamente con tasa BCV, permite revertir movimientos con trazabilidad contable completa y acelera la carga operativa mediante importación masiva desde Excel.',
+    organization: {
+      es: 'Centro Cooperativo de Salud Cecosesola',
+      en: 'Cecosesola Cooperative Health Center',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
+    summary: {
+      es: 'Plataforma web que controla en tiempo real el inventario entre múltiples almacenes y departamentos de salud. Evita desabastecimientos y errores de conteo, calcula costos automáticamente en Bolívares y Dólares (tasa BCV) y registra cada movimiento de forma auditable.',
+      en: 'Web platform that tracks inventory in real time across multiple warehouses and health departments. Prevents stockouts and counting errors, automatically calculates costs in Bolívares and USD (BCV rate), and keeps every movement fully auditable.',
+    },
+    problem: {
+      es: 'El control de insumos entre varios almacenes y departamentos médicos se llevaba de forma dispersa. Esto impedía saber con certeza cuánto stock real había en cada sede, generaba errores al transferir productos entre áreas, complicaba calcular el valor del inventario en dos monedas (Bs/USD) y dificultaba corregir errores sin perder el rastro contable.',
+      en: 'Supply tracking across multiple warehouses and medical departments was fragmented. Teams could not see accurate stock per location, internal transfers were error-prone, valuing inventory in two currencies (Bs/USD) required manual work, and correcting mistakes risked losing accounting history.',
+    },
+    solution: {
+      es: 'Centralicé toda la operación logística en un único sistema web que valida existencias antes de autorizar cualquier despacho o transferencia, actualiza costos automáticamente con la tasa oficial del BCV, permite revertir movimientos erróneos conservando el historial para auditorías y ahorra horas de trabajo operativo mediante carga masiva desde Excel.',
+      en: 'I centralized the entire logistics operation into a single web system that verifies available stock before any dispatch or transfer, updates costs automatically with the official BCV exchange rate, allows reversing mistaken entries while preserving audit history, and saves hours of manual data entry through Excel bulk imports.',
+    },
     highlights: [
-      'Motor de transacciones atómicas (Entradas, Salidas y Transferencias multi-depósito) con reversiones auditables que preservan la integridad histórica sin sobrescribir registros.',
-      'Control financiero multimoneda (Bs / USD) con sincronización e historial de tasas de cambio BCV, facturación, valoración de stock y seguimiento de costo máximo por producto y almacén.',
-      'Seguridad con autenticación JWT y RBAC dinámico: roles personalizables con permisos granulares y aislamiento estricto por departamentos permitidos para cada usuario.',
-      'Importación masiva (Bulk Import) de productos y movimientos, control por SKU y presentaciones por empaque, alertas de stock mínimo y exportación de reportes a Excel.',
+      {
+        es: 'Control exacto de movimientos sin pérdida de historial: gestiona Entradas, Salidas y Transferencias entre almacenes validando stock en tiempo real. Si ocurre un error operativo, el movimiento puede revertirse dejando registro completo para auditorías.',
+        en: 'Accurate movement tracking with zero lost history: manages Inbound, Outbound, and Inter-Warehouse Transfers with live stock checks. Operational mistakes can be safely reversed while keeping a full audit trail.',
+      },
+      {
+        es: 'Valoración financiera automática en dos monedas (Bs / USD): sincroniza e guarda el historial de la tasa BCV, calcula costos, facturación, valoración de inventario (LIFO) y costo máximo por producto sin depender de hojas de cálculo manuales.',
+        en: 'Automatic dual-currency financial valuation (Bs / USD): syncs and stores BCV exchange rate history, calculates costs, invoicing, LIFO inventory valuation, and peak product cost without manual spreadsheets.',
+      },
+      {
+        es: 'Seguridad y permisos por departamento: cada usuario accede únicamente a los almacenes y acciones autorizadas según su rol, protegiendo información sensible y evitando modificaciones accidentales en otras áreas.',
+        en: 'Department-level security and permissions: each user can only view and operate within their assigned warehouses and role permissions, protecting sensitive data and preventing cross-department errors.',
+      },
+      {
+        es: 'Ahorro de tiempo en operación diaria: incluye carga masiva desde Excel para productos y movimientos, control por código SKU y empaques (cajas/unidades), alertas automáticas de stock mínimo y exportación de reportes listos para gerencia.',
+        en: 'Faster daily operations: features Excel bulk imports for products and movements, SKU and packaging-unit tracking (boxes/units), automatic low-stock alerts, and management-ready Excel report exports.',
+      },
     ],
-    architecture:
-      'Arquitectura polirepo desacoplada orientada a escalabilidad: API RESTful en Django REST Framework + PostgreSQL con bloques transaccionales atómicos y JWT (inv-api), consumida por una aplicación web en Next.js (App Router), React 19, TypeScript, Tailwind CSS v4 y shadcn/ui (inv-web-app).',
+    architecture: {
+      es: 'Sistema dividido en dos aplicaciones independientes para facilitar el mantenimiento y el crecimiento futuro: un servidor de datos seguro (Django REST Framework + PostgreSQL) que garantiza operaciones exactas sin duplicados, conectado a una interfaz web rápida y fácil de usar (Next.js, React 19, TypeScript y Tailwind CSS).',
+      en: 'Built as two decoupled applications for long-term maintainability and scalability: a secure data backend (Django REST Framework + PostgreSQL) ensuring accurate, conflict-free operations, connected to a fast, intuitive web interface (Next.js, React 19, TypeScript, and Tailwind CSS).',
+    },
     tags: ['Next.js', 'TypeScript', 'Django', 'PostgreSQL', 'Tailwind'],
     image: stockyTransferenciaImg,
     gallery: [
       {
         image: stockyTransferenciaImg,
-        caption: 'Transferencia multi-depósito en vivo (Almacén Principal → Informática) con stock de origen y destino',
+        caption: {
+          es: 'Transferencia entre almacenes en vivo (Almacén Principal → Informática) mostrando existencias exactas de origen y destino',
+          en: 'Live inter-warehouse transfer (Main Warehouse → IT) displaying exact source and destination stock',
+        },
       },
       {
         image: stockyEntradaImg,
-        caption: 'Registro de entrada con tasa BCV automática y cálculo instantáneo de subtotales en Bs y USD',
+        caption: {
+          es: 'Registro de entrada con tasa BCV automática y cálculo inmediato de costos en Bolívares y Dólares',
+          en: 'Inbound entry with automatic BCV rate and instant cost calculations in Bolívares and USD',
+        },
       },
       {
         image: stockyAlmacenImg,
-        caption: 'Panel de Almacén con KPIs de paquetes, unidades físicas, valoración LIFO y exportación a Excel',
+        caption: {
+          es: 'Panel gerencial de Almacén con indicadores de paquetes, unidades físicas, valoración financiera y exportación a Excel',
+          en: 'Warehouse management dashboard with package/unit KPIs, financial valuation, and Excel export',
+        },
       },
       {
         image: stockyMovimientosImg,
-        caption: 'Cabecera de movimientos (Entrada, Salida y Transferencia) con creación de productos en caliente',
+        caption: {
+          es: 'Gestión ágil de movimientos (Entrada, Salida y Transferencia) permitiendo crear productos nuevos sin interrumpir el registro',
+          en: 'Streamlined movement entry (Inbound, Outbound, Transfer) allowing new product creation without interrupting the workflow',
+        },
       },
     ],
-    accentLabel: 'POLIREPO · SISTEMA CORPORATIVO',
+    accentLabel: {
+      es: 'SISTEMA CORPORATIVO · LOGÍSTICA',
+      en: 'ENTERPRISE SYSTEM · LOGISTICS',
+    },
     links: [
-      { label: 'Ver Demo', url: 'https://demo-stocky.vercel.app/dashboard', type: 'web' },
+      {
+        label: { es: 'Ver Demo', en: 'View Demo' },
+        url: 'https://demo-stocky.vercel.app/dashboard',
+        type: 'web',
+      },
     ],
   },
   {
     id: 'data-seguro',
     index: '02',
     title: 'Data Seguro',
-    subtitle: 'Plataforma empresarial integral para corretaje de seguros (InsurTech)',
+    subtitle: {
+      es: 'Plataforma integral que digitaliza y automatiza la operación completa de una firma de corretaje de seguros',
+      en: 'End-to-end platform digitizing and automating the full operation of an insurance brokerage firm',
+    },
     category: 'corporativo',
     year: '2026',
-    organization: 'Willian Meza & Asociados',
-    role: 'Full Stack Developer',
-    summary:
-      'Sistema polirepo core para corretaje de seguros que centraliza pólizas, clientes, siniestros, recibos, comisiones, cotizaciones de vehículos/salud, automatización documental con IA y atención omnicanal.',
-    problem:
-      'Una firma de corretaje maneja cientos de pólizas, renovaciones, recibos, siniestros y documentos de múltiples aseguradoras. Operar con procesos manuales y herramientas desconectadas genera retrasos en cotizaciones, pérdida de seguimiento comercial y alto riesgo de errores en comisiones y vencimientos.',
-    solution:
-      'Participé en el desarrollo de una plataforma InsurTech integral que unifica la cartera de clientes, automatiza la lectura de documentos de aseguradoras mediante IA, integra comunicación por WhatsApp/Chatwoot y correo con analíticas, y ofrece a los clientes un portal propio para consultar sus pólizas y trámites.',
+    organization: {
+      es: 'Willian Meza & Asociados',
+      en: 'Willian Meza & Asociados',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
+    summary: {
+      es: 'Sistema central de negocio para corretaje de seguros que unifica clientes, pólizas, siniestros, cobros, comisiones y cotizaciones, incorporando lectura automática de documentos con Inteligencia Artificial y atención directa por WhatsApp y correo.',
+      en: 'Core business platform for insurance brokerage unifying clients, policies, claims, billing, commissions, and quotes—powered by AI document reading and integrated WhatsApp and email communication.',
+    },
+    problem: {
+      es: 'Una corredora de seguros gestiona cientos de pólizas, vencimientos, recibos, siniestros y documentos emitidos por distintas aseguradoras. Hacerlo manualmente o en herramientas separadas provoca demoras al cotizar, olvidos en renovaciones, errores al calcular comisiones y sobrecarga operativa en la atención al cliente.',
+      en: 'An insurance brokerage handles hundreds of policies, renewals, receipts, claims, and documents from multiple insurers. Managing this manually across disconnected tools slows down quoting, risks missed renewals, introduces commission errors, and overloads customer support.',
+    },
+    solution: {
+      es: 'Participé en el desarrollo de una plataforma única que centraliza toda la cartera comercial y administrativa, utiliza Inteligencia Artificial para extraer datos de documentos de aseguradoras sin transcripción manual, conecta la atención al cliente por WhatsApp y correo con métricas reales, y ofrece a los asegurados un portal propio para consultar sus pólizas y trámites.',
+      en: 'I contributed to building a unified platform that centralizes commercial and administrative operations, uses AI to extract data from insurer documents without manual typing, connects WhatsApp and email communication with delivery analytics, and gives policyholders a self-service portal to review policies and requests.',
+    },
     highlights: [
-      'Gestión operativa 360° del negocio asegurador: cartera de clientes con carga masiva en Excel, pólizas, recibos, siniestros (claims), comisiones, certificados, cotizaciones de salud/vehículos, seguimientos y reportes ejecutivos.',
-      'Automatización e integraciones clave: extracción inteligente de datos en documentos con IA, actualización de tasa BCV, integración con Chatwoot / WhatsApp, seguimiento de rebotes/analíticas de correo y gestión documental en AWS S3 con presigned URLs.',
-      'Seguridad empresarial y confiabilidad: autenticación JWT + NextAuth, protección CSRF, rate limiting, bloqueo de cuentas, control de acceso basado en roles (RBAC) y trazabilidad de actividad.',
-      'Calidad continua en producción: analítica de producto con PostHog y suites de pruebas unitarias y End-to-End automatizadas con Vitest y Playwright.',
+      {
+        es: 'Operación aseguradora 360° en un solo lugar: administra cartera de clientes (con carga masiva desde Excel), pólizas, recibos, siniestros, cálculo de comisiones, certificados, cotizaciones de salud y vehículos, seguimientos comerciales y reportes ejecutivos.',
+        en: '360° brokerage operations in one place: manages client portfolios (with Excel bulk import), policies, receipts, claims, commission tracking, certificates, health/auto quotes, sales follow-ups, and executive reports.',
+      },
+      {
+        es: 'Ahorro operativo con Inteligencia Artificial e integraciones: lectura automática de documentos de aseguradoras con IA para reducir errores de carga, actualización diaria de tasa BCV, atención omnicanal integrada con WhatsApp/Chatwoot, control de correos rebotados y resguardo seguro de archivos en la nube (AWS S3).',
+        en: 'Operational efficiency via AI & integrations: AI-powered extraction of insurer documents to cut manual entry errors, daily BCV exchange rate sync, integrated WhatsApp/Chatwoot messaging, email bounce tracking, and secure cloud file storage (AWS S3).',
+      },
+      {
+        es: 'Protección de datos sensibles de clientes y finanzas: acceso protegido por roles y permisos, bloqueo ante intentos sospechosos, control de sesiones y registro auditable de actividad para cumplimiento y trazabilidad interna.',
+        en: 'Protection of sensitive client and financial data: role-based access control, automated account protection against suspicious attempts, secure session management, and auditable activity logs.',
+      },
+      {
+        es: 'Estabilidad garantizada en producción: monitoreo real del uso del producto (PostHog) y pruebas automatizadas (Vitest y Playwright) que verifican los flujos críticos antes de publicar cambios.',
+        en: 'Guaranteed production stability: live product analytics (PostHog) and automated test suites (Vitest and Playwright) verifying critical business flows before every release.',
+      },
     ],
-    architecture:
-      'Arquitectura polirepo cloud-ready: backend de alto rendimiento en FastAPI (Python) + PostgreSQL con SQLAlchemy/Alembic, Docker y AWS S3 (ds-api), conectado a una web app standalone en Next.js 15, React, TypeScript, Material UI (MUI), TanStack Query y Redux Toolkit (ds-web-app).',
+    architecture: {
+      es: 'Plataforma preparada para crecer en la nube: servidor de alto rendimiento en Python (FastAPI + PostgreSQL + Docker + AWS S3) conectado a una aplicación web moderna y fluida (Next.js 15, React, TypeScript y Material UI) diseñada para el uso intensivo de equipos operativos.',
+      en: 'Cloud-ready platform built to scale: high-performance Python backend (FastAPI + PostgreSQL + Docker + AWS S3) paired with a fast, responsive web application (Next.js 15, React, TypeScript, and Material UI) tailored for high-volume operational teams.',
+    },
     tags: ['FastAPI', 'Python', 'PostgreSQL', 'Next.js', 'TypeScript', 'MUI', 'Docker'],
-    accentLabel: 'POLIREPO · INSURTECH',
+    accentLabel: {
+      es: 'PLATAFORMA CORE · INSURTECH',
+      en: 'CORE PLATFORM · INSURTECH',
+    },
   },
   {
     id: 'wm-suite',
     index: '03',
     title: 'WM Suite',
-    subtitle: 'Monorepo corporativo de productos digitales y sistema de diseño Nexo',
+    subtitle: {
+      es: 'Ecosistema digital corporativo que unifica la web institucional, el gestor de contenidos y las herramientas internas de la firma',
+      en: 'Corporate digital ecosystem unifying the institutional website, content manager, and internal company tools',
+    },
     category: 'corporativo',
     year: '2026',
-    organization: 'Willian Meza & Asociados',
-    role: 'Full Stack Developer',
-    summary:
-      'Monorepo en Nx que unifica el ecosistema digital de la firma: sitio web institucional, sistema de diseño propio Nexo, CMS corporativo en Payload, wiki interna y herramientas desplegadas en Cloudflare Edge.',
-    problem:
-      'Al crecer el número de productos web internos y públicos (sitio institucional, portal de publicidad regulada, wiki operativa y generador de firmas), mantener repositorios separados duplicaba código, rompía la consistencia visual de marca y complicaba los despliegues y permisos.',
-    solution:
-      'Consolidamos todo el ecosistema en un monorepo escalable con paquetes compartidos y un sistema de diseño propio (Nexo), reduciendo el tiempo de entrega de nuevas aplicaciones, estandarizando la identidad visual y automatizando publicaciones seguras en el edge con Cloudflare.',
+    organization: {
+      es: 'Willian Meza & Asociados',
+      en: 'Willian Meza & Asociados',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
+    summary: {
+      es: 'Ecosistema unificado que concentra todos los productos web de la empresa bajo un mismo estándar visual y técnico: sitio público, sistema de diseño propio (Nexo), gestor de contenidos con generación de actas en PDF, wiki interna y herramientas internas con acceso seguro.',
+      en: 'Unified ecosystem bringing together all company web products under one visual and technical standard: public website, custom design system (Nexo), content manager with official PDF report generation, internal wiki, and access-controlled internal tools.',
+    },
+    problem: {
+      es: 'Al expandirse los productos digitales de la firma (sitio web público, portal de publicidad regulada, wiki de capacitación y generador de firmas corporativas), gestionarlos por separado duplicaba el esfuerzo técnico, hacía que cada aplicación se viera diferente y volvía más lentas y costosas las actualizaciones.',
+      en: 'As the firm expanded its digital products (public website, regulated advertising portal, onboarding wiki, and email signature generator), maintaining separate projects duplicated effort, broke visual brand consistency, and made updates slower and more expensive.',
+    },
+    solution: {
+      es: 'Unificamos todos los productos en un solo entorno compartido con un catálogo propio de componentes visuales (Nexo). Esto permite lanzar nuevas herramientas en mucho menos tiempo, garantiza que toda la marca mantenga la misma calidad visual y automatiza publicaciones rápidas y seguras en la nube con Cloudflare.',
+      en: 'We unified all products into a single shared workspace backed by a custom visual component library (Nexo). This cuts delivery time for new tools, ensures consistent brand quality everywhere, and automates fast, secure cloud releases on Cloudflare.',
+    },
     highlights: [
-      'Sistema de diseño propio Nexo (@wm/nexo, @wm/tokens, @wm/icons, @wm/core): componentes reutilizables, tokens de marca e iconografía centralizada documentados en Storybook.',
-      'CMS corporativo con Payload CMS 3, Next.js 16 y PostgreSQL (+ AWS S3/SES) para administrar piezas de publicidad divulgada, generar actas e informes oficiales en PDF y sincronizar con Meta.',
-      'Ecosistema multi-producto: sitio web institucional (willianmeza.com) y portal de publicidad en Astro + React, Wiki interna de onboarding y generador de firmas de correo con Cloudflare Workers y almacenamiento R2.',
-      'Ingeniería de despliegue y seguridad: pipelines CI/CD en GitHub Actions hacia Cloudflare Pages/Workers con acceso restringido mediante Cloudflare Zero Trust Access para apps internas.',
+      {
+        es: 'Identidad visual consistente y desarrollo más rápido (Sistema de Diseño Nexo): biblioteca propia de componentes, colores e íconos documentados en Storybook que cualquier aplicación de la empresa reutiliza sin rehacer trabajo.',
+        en: 'Consistent brand identity & faster delivery (Nexo Design System): custom library of UI components, brand tokens, and icons documented in Storybook so every company app reuses tested building blocks.',
+      },
+      {
+        es: 'Autonomía para el equipo administrativo y cumplimiento regulatorio: gestor de contenidos corporativo (Payload CMS) que permite administrar piezas publicitarias, generar actas e informes oficiales en PDF con un clic y sincronizar con Meta sin depender de desarrolladores.',
+        en: 'Administrative autonomy & regulatory compliance: corporate CMS (Payload CMS) enabling staff to manage published advertising, generate official PDF minutes/reports in one click, and sync with Meta without developer intervention.',
+      },
+      {
+        es: 'Ecosistema completo para clientes y empleados: incluye el sitio web público (willianmeza.com), portal de publicidad divulgada, wiki interna para incorporar nuevo personal y generador de firmas de correo corporativo.',
+        en: 'Complete ecosystem for clients and staff: powers the public website (willianmeza.com), regulated advertising portal, internal onboarding wiki, and corporate email signature generator.',
+      },
+      {
+        es: 'Publicación automática y acceso corporativo seguro: despliegues continuos mediante GitHub Actions hacia Cloudflare, con control de acceso Zero Trust para que las herramientas internas solo puedan ser usadas por personal autorizado.',
+        en: 'Automated releases & secure corporate access: continuous deployments via GitHub Actions to Cloudflare, protected by Zero Trust Access so internal tools remain strictly limited to authorized personnel.',
+      },
     ],
-    architecture:
-      'Monorepo gestionado con Nx + pnpm workspaces en TypeScript estricto, combinando Astro, Next.js 16, React 19, Payload CMS, Tailwind CSS v4, Storybook, Vitest y despliegue serverless en Cloudflare Pages, Workers y R2.',
+    architecture: {
+      es: 'Entorno unificado (monorepo con Nx y TypeScript) que comparte código y diseño entre sitios ultrarrápidos en Astro, aplicaciones administrativas en Next.js 16 + Payload CMS + PostgreSQL, y herramientas ligeras desplegadas en la red global de Cloudflare (Pages, Workers y R2).',
+      en: 'Unified monorepo workspace (Nx + TypeScript) sharing code and design across ultra-fast Astro sites, Next.js 16 + Payload CMS + PostgreSQL admin apps, and lightweight serverless tools running on Cloudflare’s global edge network (Pages, Workers, and R2).',
+    },
     tags: ['Nx', 'Astro', 'Next.js', 'TypeScript', 'Payload CMS', 'Storybook', 'Cloudflare', 'Tailwind'],
-    accentLabel: 'MONOREPO · DESIGN SYSTEM',
+    accentLabel: {
+      es: 'ECOSISTEMA DIGITAL · DESIGN SYSTEM',
+      en: 'DIGITAL ECOSYSTEM · DESIGN SYSTEM',
+    },
     links: [
-      { label: 'Visitar Sitio', url: 'https://willianmeza.com', type: 'web' },
+      {
+        label: { es: 'Visitar Sitio', en: 'Visit Website' },
+        url: 'https://willianmeza.com',
+        type: 'web',
+      },
     ],
   },
   {
     id: 'audiovisualpro',
     index: '04',
     title: 'AudioVisualPro',
-    subtitle: 'Gestión administrativa, contractual y contable para productoras',
+    subtitle: {
+      es: 'Sistema administrativo, contractual y contable para medir la rentabilidad real de productoras audiovisuales',
+      en: 'Administrative, contract, and accounting system to track true profitability for audiovisual studios',
+    },
     category: 'universidad',
     year: '2024',
-    organization: 'Proyecto Universitario · IUJO',
-    role: 'Full Stack Developer',
-    summary:
-      'Solución web integral para productoras audiovisuales que unifica el ciclo de contratos por fase de producción, contabilidad (libro diario y mayor), control de equipos y reportes financieros en PDF.',
-    problem:
-      'Las productoras audiovisuales suelen gestionar presupuestos, contratos con cláusulas de derechos de autor, alquiler de equipos y contabilidad en hojas de cálculo separadas, dificultando medir la rentabilidad real de cada proyecto.',
-    solution:
-      'Diseñé una plataforma administrativa y contable unificada que enlaza cada proyecto audiovisual con sus contratos, clientes, personal, equipos y asientos contables, generando métricas en tiempo real y reportes financieros listos para auditoría.',
+    organization: {
+      es: 'Proyecto Universitario · IUJO',
+      en: 'University Project · IUJO',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
+    summary: {
+      es: 'Plataforma integral diseñada para productoras audiovisuales que conecta en un solo sistema los contratos por etapa de producción, el inventario de equipos y la contabilidad completa, permitiendo conocer la rentabilidad real de cada proyecto al instante.',
+      en: 'All-in-one platform built for audiovisual studios connecting phase-based contracts, equipment inventory, and full accounting in one system—making true per-project profitability visible instantly.',
+    },
+    problem: {
+      es: 'Muchas productoras manejan presupuestos, contratos con cláusulas de derechos de autor, préstamos de equipos y registros contables en archivos de Excel separados. Esto genera desorden administrativo y hace casi imposible saber cuánto ganó o perdió realmente cada producción.',
+      en: 'Many production studios manage budgets, copyright contracts, equipment rentals, and accounting in separate spreadsheets. This creates administrative friction and makes it nearly impossible to know whether each production was truly profitable.',
+    },
+    solution: {
+      es: 'Diseñé una plataforma administrativa y contable unificada donde cada producción enlaza automáticamente sus clientes, contratos, equipo humano, cámaras/accesorios y asientos contables, mostrando indicadores claros en tiempo real y reportes financieros en PDF listos para entregar o auditar.',
+      en: 'I designed a unified administrative and accounting platform where every production automatically links its clients, contracts, crew, equipment, and accounting entries—delivering clear real-time financial metrics and audit-ready PDF reports.',
+    },
     highlights: [
-      'Gestión de contratos personalizados por fases (preproducción, producción y postproducción) incluyendo cláusulas de derechos de autor y estados de cumplimiento.',
-      'Módulo contable integrado con libro diario, libro mayor, balance de contratos y cálculo de rentabilidad por proyecto.',
-      'Dashboard analítico con gráficos de ingresos mensuales, control de inventario de equipos, reportes exportables en PDF y control de acceso por roles.',
+      {
+        es: 'Control ordenado de contratos por etapa: gestiona acuerdos personalizados para preproducción, producción y postproducción, incluyendo cláusulas de derechos de autor y seguimiento de cumplimiento.',
+        en: 'Structured phase-based contract tracking: manages custom agreements across pre-production, production, and post-production, including copyright clauses and delivery status.',
+      },
+      {
+        es: 'Contabilidad integrada sin doble trabajo: incluye libro diario, libro mayor, balance por contrato y cálculo automático de rentabilidad por proyecto audiovisual.',
+        en: 'Integrated accounting with zero duplicate entry: includes general journal, general ledger, contract balance, and automatic per-project profitability calculation.',
+      },
+      {
+        es: 'Visibilidad gerencial inmediata: panel con gráficos de ingresos mensuales, control de inventario de equipos, exportación de reportes financieros en PDF y permisos diferenciados por rol.',
+        en: 'Immediate management visibility: dashboard with monthly revenue charts, equipment inventory control, PDF financial report exports, and role-based permissions.',
+      },
     ],
-    architecture:
-      'Aplicación web MVC desarrollada en Laravel (PHP) y MySQL con vistas Blade, Tailwind CSS y gráficos interactivos, estructurada de forma modular por dominio administrativo y contable.',
+    architecture: {
+      es: 'Aplicación web modular construida en Laravel (PHP) y MySQL con interfaz clara en Tailwind CSS y gráficos interactivos, organizada por áreas administrativas y contables para facilitar futuras ampliaciones.',
+      en: 'Modular web application built with Laravel (PHP) and MySQL with a clean Tailwind CSS interface and interactive charts, organized by administrative and accounting domains for easy expansion.',
+    },
     tags: ['Laravel', 'PHP', 'MySQL', 'Tailwind'],
     image: advproImg,
-    accentLabel: 'PROYECTO UNIVERSITARIO',
+    accentLabel: {
+      es: 'PROYECTO UNIVERSITARIO · FINANZAS',
+      en: 'UNIVERSITY PROJECT · FINANCE',
+    },
   },
   {
     id: 'clinivet',
     index: '05',
     title: 'Clinivet Veterinaria',
-    subtitle: 'Sistema de gestión clínica + portal comercial de servicios veterinarios',
+    subtitle: {
+      es: 'Sistema clínico interno + portal comercial público para agilizar la atención y visibilidad de clínicas veterinarias',
+      en: 'Internal clinical system + public commercial portal to speed up care and online visibility for veterinary clinics',
+    },
     category: 'universidad',
     year: '2024',
-    organization: 'Instituto Universitario Jesús Obrero (IUJO)',
-    role: 'Full Stack Developer',
-    summary:
-      'Plataforma web de doble entorno que digitaliza historias clínicas, facturación interna y catálogo público comercial para clínicas veterinarias.',
-    problem:
-      'El registro manual de historiales médicos de mascotas y la facturación desconectada del catálogo de servicios provocan tiempos de espera largos en consulta y dificultan dar visibilidad online a los servicios de la clínica.',
-    solution:
-      'Construí una plataforma con dos entornos integrados: un panel administrativo seguro para médicos y personal operativo (historias clínicas y facturación ágil) y un portal público orientado a clientes con catálogo actualizado de servicios y productos.',
+    organization: {
+      es: 'Instituto Universitario Jesús Obrero (IUJO)',
+      en: 'Jesús Obrero University Institute (IUJO)',
+    },
+    role: {
+      es: 'Full Stack Developer',
+      en: 'Full Stack Developer',
+    },
+    summary: {
+      es: 'Plataforma web con dos espacios integrados: un sistema privado para que el equipo médico consulte historias clínicas y facture en segundos, y un catálogo web público para que los dueños de mascotas conozcan los servicios y productos de la clínica.',
+      en: 'Web platform with two integrated spaces: a private system allowing veterinary staff to review medical histories and bill in seconds, paired with a public catalog showcasing the clinic’s services and products.',
+    },
+    problem: {
+      es: 'Llevar historias clínicas en papel y facturar en sistemas desconectados del catálogo de servicios retrasa la atención en consulta, aumenta errores de cobro y deja a la clínica sin presencia digital clara para atraer nuevos clientes.',
+      en: 'Keeping paper medical records and billing separately from the service catalog slows down appointments, increases billing mistakes, and leaves the clinic without a clear online presence to attract pet owners.',
+    },
+    solution: {
+      es: 'Construí una plataforma que digitaliza la operación diaria del personal médico (expedientes de mascotas y facturación rápida) mientras mantiene actualizado un portal público comercial, separando estrictamente ambos accesos para proteger la privacidad médica.',
+      en: 'I built a platform that digitizes daily medical operations (pet records and fast billing) while powering an up-to-date public commercial storefront—strictly separating both environments to protect medical privacy.',
+    },
     highlights: [
-      'Digitalización de historias clínicas de pacientes y automatización de facturación para agilizar la atención en consulta y reducir errores administrativos.',
-      'Catálogo público comercial de servicios y productos veterinarios diseñado para captar y orientar a clientes.',
-      'Separación estricta de entornos, gestión segura de sesiones y validaciones de acceso diferenciadas para personal médico y usuarios finales.',
+      {
+        es: 'Consultas más rápidas y sin papeleo: digitalización de historias clínicas de mascotas y facturación automatizada para reducir tiempos de espera y errores administrativos.',
+        en: 'Faster, paperless consultations: digitized pet medical records and automated billing to shorten wait times and prevent administrative mistakes.',
+      },
+      {
+        es: 'Mayor alcance comercial: catálogo público actualizado de servicios y productos veterinarios que orienta e informa a los clientes antes de acudir a la clínica.',
+        en: 'Stronger commercial reach: up-to-date public catalog of veterinary services and products helping pet owners discover services before visiting.',
+      },
+      {
+        es: 'Privacidad y control de acceso: separación estricta entre el portal público y el panel médico interno, garantizando que los historiales clínicos solo sean accesibles por personal autorizado.',
+        en: 'Privacy and access control: strict isolation between the public portal and internal clinical panel, ensuring medical histories remain accessible only to authorized staff.',
+      },
     ],
-    architecture:
-      'Desarrollado con Laravel (PHP), MySQL y Bootstrap bajo patrón MVC, aislando las rutas y permisos del panel administrativo frente al portal público.',
+    architecture: {
+      es: 'Desarrollado con Laravel (PHP), MySQL y Bootstrap bajo una estructura ordenada (MVC) que aísla completamente las rutas, sesiones y permisos del personal médico frente a los visitantes públicos.',
+      en: 'Built with Laravel (PHP), MySQL, and Bootstrap using a clean MVC structure that fully isolates medical staff routes, sessions, and permissions from public visitors.',
+    },
     tags: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'],
-    accentLabel: 'PROYECTO UNIVERSITARIO',
+    accentLabel: {
+      es: 'PROYECTO UNIVERSITARIO · SALUD',
+      en: 'UNIVERSITY PROJECT · HEALTHCARE',
+    },
     links: [
-      { label: 'Código Fuente', url: 'https://github.com/Luisrc07/ProyectoClinivet_Universidad', type: 'github' },
+      {
+        label: { es: 'Código Fuente', en: 'Source Code' },
+        url: 'https://github.com/Luisrc07/ProyectoClinivet_Universidad',
+        type: 'github',
+      },
     ],
   },
 ];

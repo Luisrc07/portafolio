@@ -21,6 +21,7 @@
         id="close-case-dialog"
         type="button"
         aria-label="Cerrar detalle del proyecto"
+        data-i18n-aria="projects.modal.closeAria"
         class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-950/12 text-ink-950/70 hover:bg-ink-950 hover:text-white transition-colors cursor-pointer"
       >
         <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -36,6 +37,7 @@
           id="dialog-gallery-prev"
           type="button"
           aria-label="Captura anterior"
+          data-i18n-aria="projects.modal.prevShotAria"
           class="hidden absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/75 text-white border border-white/15 backdrop-blur-md hover:bg-cobalt-500 transition-colors cursor-pointer"
         >
           <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -46,6 +48,7 @@
           id="dialog-gallery-next"
           type="button"
           aria-label="Captura siguiente"
+          data-i18n-aria="projects.modal.nextShotAria"
           class="hidden absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/75 text-white border border-white/15 backdrop-blur-md hover:bg-cobalt-500 transition-colors cursor-pointer"
         >
           <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -73,13 +76,13 @@
 
       <div id="dialog-context-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-xl bg-paper-50 border border-ink-950/8 p-5">
-          <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
+          <h4 data-i18n="projects.modal.problem" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
             El Problema
           </h4>
           <p id="dialog-problem" class="text-sm leading-relaxed text-ink-950/80"></p>
         </div>
         <div class="rounded-xl bg-cobalt-500/5 border border-cobalt-500/18 p-5">
-          <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-cobalt-500 mb-2">
+          <h4 data-i18n="projects.modal.solution" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-cobalt-500 mb-2">
             La Solución & Impacto
           </h4>
           <p id="dialog-solution" class="text-sm leading-relaxed text-ink-950/85"></p>
@@ -87,21 +90,21 @@
       </div>
 
       <div class="rounded-xl bg-paper-50 border border-ink-950/8 p-5">
-        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
+        <h4 data-i18n="projects.modal.architecture" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-2">
           Arquitectura & Enfoque
         </h4>
         <p id="dialog-architecture" class="text-sm leading-relaxed text-ink-950/80"></p>
       </div>
 
       <div>
-        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
+        <h4 data-i18n="projects.modal.highlights" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
           Aspectos Clave
         </h4>
         <ul id="dialog-highlights" class="space-y-2.5 text-sm leading-relaxed text-ink-950/80"></ul>
       </div>
 
       <div>
-        <h4 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
+        <h4 data-i18n="projects.modal.technologies" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-ink-950/50 mb-3">
           Tecnologías
         </h4>
         <div id="dialog-tags" class="flex flex-wrap gap-2"></div>
@@ -129,6 +132,9 @@
 </style>
 
 <script>
+  import { getCurrentLang } from '../../scripts/i18n';
+  import type { Lang, LocalizedText } from '../../i18n/translations';
+
   const dialog = document.getElementById('case-study-dialog') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('close-case-dialog');
   const openBtns = document.querySelectorAll<HTMLButtonElement>('.open-case-btn');
@@ -157,6 +163,31 @@
     linksWrap: document.getElementById('dialog-links-wrap'),
   };
 
+  type SerializedProject = {
+    title: string;
+    year: string;
+    category: 'corporativo' | 'universidad';
+    organization: LocalizedText | string;
+    role: LocalizedText | string;
+    subtitle: LocalizedText | string;
+    summary: LocalizedText | string;
+    problem?: LocalizedText | string;
+    solution?: LocalizedText | string;
+    architecture: LocalizedText | string;
+    highlights?: (LocalizedText | string)[];
+    tags?: string[];
+    tagItems?: { name: string; icon: string | null }[];
+    imageSrc?: string | null;
+    galleryItems?: { src: string; caption: LocalizedText | string }[];
+    links?: { label: LocalizedText | string; url: string }[];
+  };
+
+  const t = (val: LocalizedText | string | undefined, lang: Lang): string => {
+    if (!val) return '';
+    return typeof val === 'string' ? val : (val[lang] ?? val.es);
+  };
+
+  let currentProject: SerializedProject | null = null;
   let currentGallery: { src: string; caption: string }[] = [];
   let currentGalleryIdx = 0;
 
@@ -181,6 +212,120 @@
     }
   };
 
+  const populateModal = (p: SerializedProject, lang: Lang, preserveSlide = false) => {
+    const catLabel =
+      p.category === 'corporativo'
+        ? lang === 'en'
+          ? 'Corporate'
+          : 'Corporativo'
+        : lang === 'en'
+          ? 'University'
+          : 'Universidad';
+
+    if (els.category) els.category.textContent = catLabel;
+    if (els.year) els.year.textContent = p.year;
+    if (els.org) els.org.textContent = `${t(p.organization, lang)} · ${t(p.role, lang)}`;
+    if (els.title) els.title.textContent = p.title;
+    if (els.subtitle) els.subtitle.textContent = t(p.subtitle, lang);
+    if (els.summary) els.summary.textContent = t(p.summary, lang);
+
+    if (els.contextGrid && els.problem && els.solution) {
+      const prob = t(p.problem, lang);
+      const sol = t(p.solution, lang);
+      if (prob && sol) {
+        els.problem.textContent = prob;
+        els.solution.textContent = sol;
+        els.contextGrid.classList.remove('hidden');
+        els.contextGrid.classList.add('grid');
+      } else {
+        els.contextGrid.classList.add('hidden');
+        els.contextGrid.classList.remove('grid');
+      }
+    }
+
+    if (els.architecture) els.architecture.textContent = t(p.architecture, lang);
+
+    if (els.imageWrap && els.image) {
+      const items: { src: string; caption: string }[] =
+        p.galleryItems && p.galleryItems.length > 0
+          ? p.galleryItems.map((g) => ({ src: g.src, caption: t(g.caption, lang) }))
+          : p.imageSrc
+            ? [{ src: p.imageSrc, caption: '' }]
+            : [];
+
+      currentGallery = items;
+      const slideIdx = preserveSlide ? currentGalleryIdx : 0;
+
+      if (items.length > 0) {
+        els.imageWrap.classList.remove('hidden');
+        const hasMultiple = items.length > 1;
+        els.galleryBar?.classList.toggle('hidden', !hasMultiple);
+        els.galleryPrev?.classList.toggle('hidden', !hasMultiple);
+        els.galleryNext?.classList.toggle('hidden', !hasMultiple);
+
+        if (els.galleryThumbs) {
+          els.galleryThumbs.innerHTML = '';
+          if (hasMultiple) {
+            items.forEach((item, i) => {
+              const thumbBtn = document.createElement('button');
+              thumbBtn.type = 'button';
+              thumbBtn.className =
+                'shrink-0 h-12 w-22 rounded-md overflow-hidden border border-white/15 bg-ink-950 transition-all cursor-pointer hover:opacity-100';
+              thumbBtn.innerHTML = `<img src="${item.src}" alt="${item.caption}" class="h-full w-full object-cover" />`;
+              thumbBtn.addEventListener('click', () => renderGallerySlide(i));
+              els.galleryThumbs?.appendChild(thumbBtn);
+            });
+          }
+        }
+
+        renderGallerySlide(slideIdx);
+      } else {
+        els.imageWrap.classList.add('hidden');
+      }
+    }
+
+    if (els.highlights) {
+      els.highlights.innerHTML = (p.highlights || [])
+        .map(
+          (item) =>
+            `<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-500"></span><span>${t(item, lang)}</span></li>`
+        )
+        .join('');
+    }
+
+    if (els.tags) {
+      const tagItems: { name: string; icon: string | null }[] =
+        p.tagItems && p.tagItems.length > 0
+          ? p.tagItems
+          : (p.tags || []).map((name) => ({ name, icon: null }));
+
+      els.tags.innerHTML = tagItems
+        .map(
+          (tag) =>
+            `<span class="inline-flex items-center gap-2 rounded-lg bg-paper-100 border border-ink-950/8 px-3 py-1.5 font-mono-tech text-xs text-ink-950/85">${
+              tag.icon
+                ? `<span class="inline-flex h-4 w-4 shrink-0 items-center justify-center">${tag.icon}</span>`
+                : ''
+            }<span>${tag.name}</span></span>`
+        )
+        .join('');
+    }
+
+    if (els.linksWrap) {
+      if (p.links && p.links.length > 0) {
+        els.linksWrap.innerHTML = p.links
+          .map(
+            (link) =>
+              `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 text-xs font-medium text-white hover:bg-cobalt-500 transition-colors">${t(link.label, lang)} ↗</a>`
+          )
+          .join('');
+        els.linksWrap.classList.remove('hidden');
+      } else {
+        els.linksWrap.classList.add('hidden');
+      }
+    }
+  };
+
   els.galleryPrev?.addEventListener('click', () => renderGallerySlide(currentGalleryIdx - 1));
   els.galleryNext?.addEventListener('click', () => renderGallerySlide(currentGalleryIdx + 1));
 
@@ -189,112 +334,20 @@
       e.stopPropagation();
       const raw = btn.dataset.projectJson;
       if (!raw || !dialog) return;
-      const p = JSON.parse(raw);
-
-      if (els.category) els.category.textContent = p.category === 'corporativo' ? 'Corporativo' : 'Universidad';
-      if (els.year) els.year.textContent = p.year;
-      if (els.org) els.org.textContent = `${p.organization} · ${p.role}`;
-      if (els.title) els.title.textContent = p.title;
-      if (els.subtitle) els.subtitle.textContent = p.subtitle;
-      if (els.summary) els.summary.textContent = p.summary;
-      if (els.contextGrid && els.problem && els.solution) {
-        if (p.problem && p.solution) {
-          els.problem.textContent = p.problem;
-          els.solution.textContent = p.solution;
-          els.contextGrid.classList.remove('hidden');
-          els.contextGrid.classList.add('grid');
-        } else {
-          els.contextGrid.classList.add('hidden');
-          els.contextGrid.classList.remove('grid');
-        }
-      }
-      if (els.architecture) els.architecture.textContent = p.architecture;
-
-      if (els.imageWrap && els.image) {
-        const items: { src: string; caption: string }[] =
-          p.galleryItems && p.galleryItems.length > 0
-            ? p.galleryItems
-            : p.imageSrc
-              ? [{ src: p.imageSrc, caption: '' }]
-              : [];
-
-        currentGallery = items;
-        currentGalleryIdx = 0;
-
-        if (items.length > 0) {
-          els.imageWrap.classList.remove('hidden');
-          const hasMultiple = items.length > 1;
-          els.galleryBar?.classList.toggle('hidden', !hasMultiple);
-          els.galleryPrev?.classList.toggle('hidden', !hasMultiple);
-          els.galleryNext?.classList.toggle('hidden', !hasMultiple);
-
-          if (els.galleryThumbs) {
-            els.galleryThumbs.innerHTML = '';
-            if (hasMultiple) {
-              items.forEach((item, i) => {
-                const thumbBtn = document.createElement('button');
-                thumbBtn.type = 'button';
-                thumbBtn.className =
-                  'shrink-0 h-12 w-22 rounded-md overflow-hidden border border-white/15 bg-ink-950 transition-all cursor-pointer hover:opacity-100';
-                thumbBtn.innerHTML = `<img src="${item.src}" alt="${item.caption}" class="h-full w-full object-cover" />`;
-                thumbBtn.addEventListener('click', () => renderGallerySlide(i));
-                els.galleryThumbs?.appendChild(thumbBtn);
-              });
-            }
-          }
-
-          renderGallerySlide(0);
-        } else {
-          els.imageWrap.classList.add('hidden');
-        }
-      }
-
-      if (els.highlights) {
-        els.highlights.innerHTML = (p.highlights || [])
-          .map(
-            (item: string) =>
-              `<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-500"></span><span>${item}</span></li>`
-          )
-          .join('');
-      }
-
-      if (els.tags) {
-        const tagItems: { name: string; icon: string | null }[] =
-          p.tagItems && p.tagItems.length > 0
-            ? p.tagItems
-            : (p.tags || []).map((name: string) => ({ name, icon: null }));
-
-        els.tags.innerHTML = tagItems
-          .map(
-            (tag) =>
-              `<span class="inline-flex items-center gap-2 rounded-lg bg-paper-100 border border-ink-950/8 px-3 py-1.5 font-mono-tech text-xs text-ink-950/85">${
-                tag.icon
-                  ? `<span class="inline-flex h-4 w-4 shrink-0 items-center justify-center">${tag.icon}</span>`
-                  : ''
-              }<span>${tag.name}</span></span>`
-          )
-          .join('');
-      }
-
-      if (els.linksWrap) {
-        if (p.links && p.links.length > 0) {
-          els.linksWrap.innerHTML = p.links
-            .map(
-              (link: { label: string; url: string }) =>
-                `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 text-xs font-medium text-white hover:bg-cobalt-500 transition-colors">${link.label} ↗</a>`
-            )
-            .join('');
-          els.linksWrap.classList.remove('hidden');
-        } else {
-          els.linksWrap.classList.add('hidden');
-        }
-      }
+      currentProject = JSON.parse(raw) as SerializedProject;
+      populateModal(currentProject, getCurrentLang(), false);
 
       dialog.showModal();
       const scrollBox = dialog.firstElementChild as HTMLElement | null;
       if (scrollBox) scrollBox.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     });
+  });
+
+  window.addEventListener('portfolio:langchange', () => {
+    if (dialog?.open && currentProject) {
+      populateModal(currentProject, getCurrentLang(), true);
+    }
   });
 
   const closeDialog = () => {

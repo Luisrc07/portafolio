@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getCurrentLang } from './i18n';
 
 /**
  * Ruleta 3D cilíndrica con física de resorte (spring/damping), inercia,
@@ -61,12 +62,13 @@ export function initProjectWheel3D() {
 
   const buildDots = () => {
     if (!dotsWrap) return;
+    const isEn = getCurrentLang() === 'en';
     dotsWrap.innerHTML = '';
     dotButtons = visibleCards.map((_, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'wheel-dot';
-      btn.setAttribute('aria-label', `Ir al proyecto ${i + 1}`);
+      btn.setAttribute('aria-label', isEn ? `Go to project ${i + 1}` : `Ir al proyecto ${i + 1}`);
       btn.addEventListener('click', () => goTo(i));
       dotsWrap.appendChild(btn);
       return btn;
@@ -423,4 +425,11 @@ export function initProjectWheel3D() {
 
   buildDots();
   renderWheel();
+
+  window.addEventListener('portfolio:langchange', () => {
+    const isEn = getCurrentLang() === 'en';
+    dotButtons.forEach((btn, i) => {
+      btn.setAttribute('aria-label', isEn ? `Go to project ${i + 1}` : `Ir al proyecto ${i + 1}`);
+    });
+  });
 }

@@ -32,6 +32,9 @@ const serializedProject = JSON.stringify({
     icon: TECH_ICONS[name] ?? null,
   })),
 });
+
+const catLabelEs = project.category === 'corporativo' ? 'Corporativo' : 'Universidad';
+const catLabelEn = project.category === 'corporativo' ? 'Corporate' : 'University';
 ---
 
 <article
@@ -46,7 +49,7 @@ const serializedProject = JSON.stringify({
       project.image ? (
         <Image
           src={project.image}
-          alt={`Vista previa de ${project.title}`}
+          alt={project.title}
           width={1600}
           quality={95}
           draggable="false"
@@ -63,11 +66,19 @@ const serializedProject = JSON.stringify({
             style="background: radial-gradient(circle, rgba(37,99,235,0.75) 0%, rgba(8,10,15,0) 70%);"
           />
           <div class="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
-            <span>{project.accentLabel}</span>
+            <span data-es={project.accentLabel.es} data-en={project.accentLabel.en}>
+              {project.accentLabel.es}
+            </span>
             <span>{project.year}</span>
           </div>
           <div>
-            <p class="font-mono-tech text-[11px] text-cobalt-300 mb-1.5">{project.organization}</p>
+            <p
+              data-es={project.organization.es}
+              data-en={project.organization.en}
+              class="font-mono-tech text-[11px] text-cobalt-300 mb-1.5"
+            >
+              {project.organization.es}
+            </p>
             <p class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight">
               {project.title}
             </p>
@@ -81,8 +92,12 @@ const serializedProject = JSON.stringify({
     }
 
     <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-      <span class="rounded-full bg-white/95 px-3 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-ink-950 border border-ink-950/10 shadow-xs">
-        {project.index} · {project.category === 'corporativo' ? 'Corporativo' : 'Universidad'}
+      <span
+        data-es={`${project.index} · ${catLabelEs}`}
+        data-en={`${project.index} · ${catLabelEn}`}
+        class="rounded-full bg-white/95 px-3 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-ink-950 border border-ink-950/10 shadow-xs"
+      >
+        {project.index} · {catLabelEs}
       </span>
     </div>
 
@@ -94,14 +109,22 @@ const serializedProject = JSON.stringify({
   <!-- Contenido -->
   <div class="p-5 sm:p-6 flex flex-col grow justify-between bg-white">
     <div>
-      <p class="font-mono-tech text-[10px] uppercase tracking-wider text-ink-950/45 mb-1">
-        {project.organization}
+      <p
+        data-es={project.organization.es}
+        data-en={project.organization.en}
+        class="font-mono-tech text-[10px] uppercase tracking-wider text-ink-950/45 mb-1"
+      >
+        {project.organization.es}
       </p>
       <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink-950 group-hover:text-cobalt-500 transition-colors">
         {project.title}
       </h3>
-      <p class="mt-2 text-xs sm:text-sm leading-relaxed text-ink-950/65 line-clamp-2">
-        {project.summary}
+      <p
+        data-es={project.summary.es}
+        data-en={project.summary.en}
+        class="mt-2 text-xs sm:text-sm leading-relaxed text-ink-950/65 line-clamp-2"
+      >
+        {project.summary.es}
       </p>
     </div>
 
@@ -124,7 +147,7 @@ const serializedProject = JSON.stringify({
         class="open-case-btn inline-flex items-center gap-1.5 rounded-full bg-ink-950 px-3.5 py-1.5 text-[11px] font-medium text-white hover:bg-cobalt-500 transition-colors shrink-0 cursor-pointer"
         data-project-json={serializedProject}
       >
-        <span>Ver detalle</span>
+        <span data-i18n="projects.viewDetail">Ver detalle</span>
         <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
           <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>

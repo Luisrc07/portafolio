@@ -4,21 +4,26 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import ProjectsShowcase from '../components/ProjectsShowcase.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
+import AISection from '../components/AISection.astro';
 import AboutSection from '../components/AboutSection.astro';
 ---
 
-<Layout title="Luis Rodríguez — Full Stack Developer">
+<Layout title="Luis Rodríguez — Desarrollador Full Stack">
   <Navbar />
 
   <main>
     <Hero />
     <ProjectsShowcase />
     <ExperienceSection />
+    <AISection />
     <AboutSection />
   </main>
 </Layout>
 
 <script>
+  import { initI18n } from '../scripts/i18n';
   import { initMotion } from '../scripts/motion';
+
+  initI18n();
   initMotion();
 </script>

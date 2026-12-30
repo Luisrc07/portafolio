@@ -91,8 +91,9 @@ export function initMotion() {
     });
   }
 
-  // 5. Navbar Liquid Glass con píldora activa deslizante
+  // 5. Navbar Liquid Glass con píldora activa deslizante + Botón flotante de idioma
   const nav = document.getElementById('main-nav');
+  const langSwitcher = document.getElementById('lang-switcher');
   const navTrack = document.getElementById('nav-links-track');
   const activePill = document.getElementById('nav-active-pill');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
@@ -133,6 +134,9 @@ export function initMotion() {
     if (nav) {
       nav.dataset.navSurface = surface;
     }
+    if (langSwitcher) {
+      langSwitcher.dataset.navSurface = surface;
+    }
     navLinks.forEach((link) => {
       link.classList.toggle('is-active', link.dataset.navLink === activeId);
     });
@@ -154,6 +158,13 @@ export function initMotion() {
 
   requestAnimationFrame(() => updateNav('dark', 'inicio', true));
   document.fonts?.ready.then(() => moveLiquidPill(currentActiveId, true));
+
+  window.addEventListener('portfolio:langchange', () => {
+    requestAnimationFrame(() => {
+      moveLiquidPill(currentActiveId, true);
+      ScrollTrigger.refresh();
+    });
+  });
 
   let resizeTimer: number;
   window.addEventListener('resize', () => {

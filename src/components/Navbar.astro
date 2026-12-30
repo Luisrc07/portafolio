@@ -4,10 +4,11 @@ import { PROJECTS } from '../data/projects';
 const projectCount = String(PROJECTS.length).padStart(2, '0');
 
 const navItems = [
-  { title: 'Inicio', id: 'inicio', href: '#inicio' },
-  { title: 'Proyectos', id: 'proyectos', href: '#proyectos', count: projectCount },
-  { title: 'Experiencia', id: 'experiencia', href: '#experiencia' },
-  { title: 'Sobre mí', id: 'sobre-mi', href: '#sobre-mi' },
+  { title: 'Inicio', i18nKey: 'nav.home', id: 'inicio', href: '#inicio' },
+  { title: 'Proyectos', i18nKey: 'nav.projects', id: 'proyectos', href: '#proyectos', count: projectCount },
+  { title: 'Experiencia', i18nKey: 'nav.experience', id: 'experiencia', href: '#experiencia' },
+  { title: 'IA', i18nKey: 'nav.ai', id: 'ia', href: '#ia' },
+  { title: 'Sobre mí', i18nKey: 'nav.about', id: 'sobre-mi', href: '#sobre-mi' },
 ];
 ---
 
@@ -16,6 +17,7 @@ const navItems = [
     id="main-nav"
     data-nav-surface="dark"
     aria-label="Navegación principal"
+    data-i18n-aria="nav.ariaLabel"
     class="glass-nav group/nav pointer-events-auto relative flex items-center gap-0.5 sm:gap-1 rounded-full p-1.5 text-xs sm:text-sm font-medium text-white/65 data-[nav-surface=light]:text-ink-950/60"
   >
     <!-- Píldora líquida deslizante (Liquid Glass / iOS) que sigue la sección activa -->
@@ -31,11 +33,11 @@ const navItems = [
           <a
             href={item.href}
             data-nav-link={item.id}
-            class="nav-link relative z-10 flex items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-1.5 transition-colors duration-300 hover:text-white group-data-[nav-surface=light]/nav:hover:text-ink-950"
+            class="nav-link relative z-10 flex items-center gap-1.5 rounded-full px-3 sm:px-3.5 py-1.5 transition-colors duration-300 hover:text-white group-data-[nav-surface=light]/nav:hover:text-ink-950"
           >
-            <span>{item.title}</span>
+            <span data-i18n={item.i18nKey}>{item.title}</span>
             {item.count && (
-              <span class="nav-count font-mono-tech text-[10px] opacity-65">[{item.count}]</span>
+              <span class="nav-count hidden sm:inline font-mono-tech text-[10px] opacity-65">[{item.count}]</span>
             )}
           </a>
         ))
@@ -52,7 +54,7 @@ const navItems = [
       data-nav-cta="contacto"
       class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-cobalt-500 px-3.5 py-1.5 text-xs font-medium text-white shadow-[0_4px_14px_-2px_rgba(37,99,235,0.55)] transition-all duration-300 hover:bg-cobalt-400"
     >
-      <span>Contacto</span>
+      <span data-i18n="nav.contact">Contacto</span>
       <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
         <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
